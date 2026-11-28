@@ -1,0 +1,41 @@
+# PixFlow Docs
+
+PixFlow Docs is the document editor used by PixFlow PACS and PixFlow RIS to write radiology reports in Word format (.docx), beside the images.
+
+**PixFlow Docs is a modified version of [ONLYOFFICE Docs](https://github.com/ONLYOFFICE/DocumentServer) Community Edition, originally developed by Ascensio System SIA.** It is not affiliated with or endorsed by Ascensio System SIA. ONLYOFFICE is a trademark of Ascensio System SIA.
+
+- Upstream base: ONLYOFFICE Docs **v10.0.0** (build 10.0.0.169, released 2026-10-12)
+- Modified by: AlfaTrade for General Supplies
+- First modified: 2026-11-28
+- License: GNU AGPL v3 with the upstream additional terms, see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md)
+
+## What this repository holds
+
+| Path | What it is |
+|---|---|
+| `overlay/` | Every upstream file we changed or added, at its path inside the installed server. Each changed file says so in its header, with the date. |
+| `MODIFICATIONS.md` | The list of changes, with dates. |
+| `tools/apply-overlay.ps1` | Applies the overlay to an installed ONLYOFFICE Docs v10.0.0 (Windows), keeping a backup of every replaced file. |
+| `tools/configure-pixflow.ps1` | The deployment settings PixFlow needs (documents fetched from the centre's own network). |
+
+The rest of the program is the unmodified upstream source: <https://github.com/ONLYOFFICE/DocumentServer> (tag `v10.0.0`) and its sub-repositories (`web-apps`, `sdkjs`, `server`, `core`).
+
+## Install
+
+1. Install the official ONLYOFFICE Docs Community v10.0.0 for Windows. For example:
+
+   ```
+   onlyoffice-documentserver.exe /DS_PORT=6610 /DIR=C:\PixFlowDocs\server
+   ```
+
+2. As administrator, apply the overlay and settings, then restart the services:
+
+   ```
+   powershell -ExecutionPolicy Bypass -File tools\apply-overlay.ps1 -ServerDir C:\PixFlowDocs\server
+   powershell -ExecutionPolicy Bypass -File tools\configure-pixflow.ps1 -ServerDir C:\PixFlowDocs\server
+   ```
+
+## Security notes for an installation
+
+- JWT is on by default, with a random secret in `config\local.json`. The integrating program signs every editor configuration with it and verifies every callback.
+- The internal document service port (8000) must not be reachable from the network. Expose only the proxy port.
