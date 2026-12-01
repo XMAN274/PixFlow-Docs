@@ -1,0 +1,6 @@
+# Word lists are used byte for byte by the spelling engine: never convert their line endings.
+*.dic -text
+*.aff -text
+dictionaries/** -text
+overlay/dictionaries/** -text
+tests/dictionaries/** -text
