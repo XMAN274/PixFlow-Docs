@@ -5,7 +5,7 @@ Mohamed's request (2026-11-30): make PixFlow Docs know medical language, so spel
 | Phase | What | State |
 |---|---|---|
 | M1 | Medical English spelling dictionary | delivered 2026-12-01 |
-| M2 | Arabic medical and radiology words | next |
+| M2 | Arabic medical and radiology words | delivered 2026-12-01 |
 | M3 | The centre's and the doctor's own words, added from the RIS / PACS | planned |
 | M4 | Autocorrect of common report typos, preferred wording, quick phrases | planned |
 | M5 | "PixFlow Docs Medical" name and look | planned |
@@ -23,9 +23,21 @@ Mohamed's request (2026-11-30): make PixFlow Docs know medical language, so spel
 - Known: "heterogenous" is a real English word, so it is not flagged. Steering reports to "heterogeneous" belongs to M4.
 - RadLex (RSNA) is free for commercial use, but its download needs a free account. Adding its terms is left for later; the medical list already covers the terms tested.
 
-## M2: Arabic medical words
+## M2: Arabic medical words (delivered)
 
-The Arabic dictionary (Ayaspell, `dictionaries/ar`) uses long flags and a large affix file. Plan: a list of Arabic radiology terms and transliterations (الأشعة المقطعية, الرنين المغناطيسي, الموجات فوق الصوتية, تكلس, ارتشاح ...) added with the right Ayaspell flags, tested the same way as M1.
+- **Measured first.** The upstream Arabic list (Ayaspell, 465,928 entries) already accepts most Arabic report words, and its prefixes and suffixes handle ال، بال، و and the feminine and plural forms. Of 149 report terms it rejected 20.
+- **What was missing.**
+  - Transliterations: سونار، ماموجرام، ماموجرافي، دوبلر، إيكو، أنجيو، فلوروسكوبي، إكس راي.
+  - Anatomy and findings: بروستاتا، أورطي، أبهر، ليمفاوي/لمفاوي، حويضة، وذمة، ارتشاح، عقيدة/عقيدات، أمبولة.
+- **How the words were added.** Each new word takes the flag alias of an upstream word of the same kind:
+  - /65 for a masculine noun (like انصباب);
+  - /72 for a feminine noun (like حصوة);
+  - /58 for a relative adjective (like دموي);
+  - /61 for a feminine plural (like سيارات).
+  - So الماموجرام، بالدوبلر، الليمفاوية and العقيدات all work.
+- **The upstream file stays byte for byte.** The words are appended to it and the count on its first line is raised.
+- **The test** now covers Arabic too: 149 of 149 terms accepted, and 5 of 5 typos flagged with the right word first.
+- **Live check on MIDO** (2026-12-01, staff test RIS, study 261128001143): ارتشاح، الحويضة، وذمة، عقيدات ليمفاوية، بالسونار، والدوبلر and والماموجرام are no longer underlined, while الرئه، المراره، الطحاال and التهااب are. The test text was then removed through the fields mode.
 
 ## M3: words of the centre and of each doctor
 

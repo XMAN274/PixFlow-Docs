@@ -22,6 +22,8 @@ The English spelling dictionary (`overlay/dictionaries/en_US/en_US.dic`) combine
 - **hunspell-en-med-glut** (<https://github.com/Glutanimate/hunspell-en-med-glut>), compiled from OpenMedSpel by R. Robinson of e-MedTools and MTH-Med-Spel-Chek by Rajasekharan N. of MT-Herald, Copyright (C) 2007-2017 its authors, licensed under the **GNU GPL v3** (`dictionaries/sources/en_med_glut/LICENSE-GPL-3.0.txt`). The combined word list is therefore distributed under the GNU GPL v3;
 - the PixFlow radiology list (`dictionaries/pixflow-radiology-en.txt`).
 
+The Arabic spelling dictionary (`overlay/dictionaries/ar/ar.dic`) is the Ayaspell list (Mohamed Kebdani and Taha Zerrouki, packaged by Ahmad Farghal; GPL 2.0+ / LGPL 2.1+ / MPL 1.1, see `dictionaries/sources/ar/`) with the PixFlow Arabic radiology list (`dictionaries/pixflow-radiology-ar.txt`) appended, under the same licenses.
+
 ## Source code offer (AGPL section 13)
 
 Users who interact with PixFlow Docs over a network can get its complete source from this repository, together with the unmodified upstream source at the tag named in [README.md](README.md). The About panel links here.

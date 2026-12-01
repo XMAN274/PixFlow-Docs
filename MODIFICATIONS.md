@@ -27,3 +27,12 @@ No change to the editing engine (`sdkjs`), the server (`server`) or the converte
 `tools/apply-overlay.ps1` now also sets a new cache tag (`bin/documentserver-flush-cache.bat`), so browsers fetch the changed files again.
 
 Measured with `tools/test-dictionaries.py`: of 432 radiology report terms, the upstream list accepts 143 and this one accepts all 432. Of 20 common misspellings of radiology words, the upstream list flags 4 with the right suggestion and this one flags 20.
+
+## 2026-12-01: Arabic medical words (AlfaTrade for General Supplies)
+
+| File | Change |
+|---|---|
+| `dictionaries/ar/ar.dic` | Replaced: the upstream Ayaspell list, unchanged and in its order, plus 20 radiology words it lacks (transliterated terms such as سونار، ماموجرام، دوبلر، إيكو، أنجيو، and medical words such as ارتشاح، وذمة، حويضة، ليمفاوي، عقيدات). Each word has the flag alias of an upstream word of the same kind, so the prefixes and suffixes work. Built by `tools/build-dictionaries.py`. `ar.aff` is unchanged. |
+| `dictionaries/ar/README_pixflow_medical.txt` | Added: what the word list contains, its sources and licenses. |
+
+Measured with `tools/test-dictionaries.py`: of 149 Arabic radiology report terms, the upstream list accepts 129 and this one accepts all 149.

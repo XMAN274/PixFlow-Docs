@@ -3,11 +3,12 @@
 #   pip install spylls
 #   python tools/test-dictionaries.py [--baseline]
 #
-# 1. Every word in tests/dictionaries/radiology-terms.txt must be accepted.
-# 2. Every misspelling in tests/dictionaries/typos.txt ("wrong right" per line) must be flagged,
-#    and the right word must be among the first five suggestions. One miss is allowed.
-# --baseline runs the same checks on the upstream word list alone, to show what the medical lists add.
-# Written by AlfaTrade for General Supplies, 2026-12-01.
+# For English (en_US) and Arabic (ar):
+# 1. Every word in tests/dictionaries/radiology-terms[-ar].txt must be accepted.
+# 2. Every misspelling in tests/dictionaries/typos[-ar].txt ("wrong right" per line) must be flagged,
+#    and the right word must be among the first five suggestions. One miss is allowed per language.
+# --baseline runs the same checks on the upstream word lists alone, to show what the medical lists add.
+# Written by AlfaTrade for General Supplies, 2026-12-01 (English), extended 2026-12-01 (Arabic).
 import os
 import shutil
 import sys
@@ -17,26 +18,28 @@ from spylls.hunspell import Dictionary
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TESTS = os.path.join(ROOT, 'tests', 'dictionaries')
-AFF = os.path.join(ROOT, 'dictionaries', 'sources', 'en_US', 'en_US.aff')
+LANGUAGES = [
+    ('en_US', 'radiology-terms.txt', 'typos.txt'),
+    ('ar', 'radiology-terms-ar.txt', 'typos-ar.txt'),
+]
 
 
-def load(dic_path):
+def load(lang, dic_path):
     tmp = tempfile.mkdtemp()
-    shutil.copy(AFF, os.path.join(tmp, 'en_US.aff'))
-    shutil.copy(dic_path, os.path.join(tmp, 'en_US.dic'))
-    return Dictionary.from_files(os.path.join(tmp, 'en_US'))
+    shutil.copy(os.path.join(ROOT, 'dictionaries', 'sources', lang, lang + '.aff'), os.path.join(tmp, lang + '.aff'))
+    shutil.copy(dic_path, os.path.join(tmp, lang + '.dic'))
+    return Dictionary.from_files(os.path.join(tmp, lang))
 
 
-def main():
-    baseline = '--baseline' in sys.argv
-    dic = os.path.join(ROOT, 'dictionaries', 'sources', 'en_US', 'en_US.dic') if baseline \
-        else os.path.join(ROOT, 'overlay', 'dictionaries', 'en_US', 'en_US.dic')
-    d = load(dic)
+def check(lang, terms_file, typos_file, baseline):
+    dic = os.path.join(ROOT, 'dictionaries', 'sources', lang, lang + '.dic') if baseline \
+        else os.path.join(ROOT, 'overlay', 'dictionaries', lang, lang + '.dic')
+    d = load(lang, dic)
 
-    terms = [w.strip() for w in open(os.path.join(TESTS, 'radiology-terms.txt'), encoding='utf-8') if w.strip()]
+    terms = [w.strip() for w in open(os.path.join(TESTS, terms_file), encoding='utf-8') if w.strip()]
     rejected = [w for w in terms if not all(d.lookup(part) for part in w.split())]
 
-    typos = [line.split() for line in open(os.path.join(TESTS, 'typos.txt'), encoding='utf-8') if line.strip()]
+    typos = [line.split() for line in open(os.path.join(TESTS, typos_file), encoding='utf-8') if line.strip()]
     misses = []
     for wrong, right in typos:
         if d.lookup(wrong):
@@ -44,14 +47,20 @@ def main():
         elif right not in list(d.suggest(wrong))[:5]:
             misses.append('%s does not suggest %s' % (wrong, right))
 
-    print('%s: %d of %d radiology terms accepted; %d of %d misspellings flagged with the right suggestion'
-          % ('upstream en_US' if baseline else 'PixFlow Docs en_US', len(terms) - len(rejected), len(terms),
+    print('%s %s: %d of %d radiology terms accepted; %d of %d misspellings flagged with the right suggestion'
+          % ('upstream' if baseline else 'PixFlow Docs', lang, len(terms) - len(rejected), len(terms),
              len(typos) - len(misses), len(typos)))
     for w in rejected[:40]:
         print('  rejected: ' + w)
     for m in misses:
         print('  ' + m)
-    if not baseline and (rejected or len(misses) > 1):
+    return not baseline and (rejected or len(misses) > 1)
+
+
+def main():
+    baseline = '--baseline' in sys.argv
+    failed = [lang for lang, terms, typos in LANGUAGES if check(lang, terms, typos, baseline)]
+    if failed:
         raise SystemExit(1)
 
 

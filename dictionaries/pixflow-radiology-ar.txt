@@ -1,0 +1,24 @@
+# PixFlow radiology word list (Arabic), added to the Arabic spelling dictionary by tools/build-dictionaries.py.
+# One word per line with the Ayaspell flag alias of a word of the same kind (/65 masculine noun, /72 feminine noun,
+# /58 relative adjective, /61 feminine plural), so the prefixes (ال، بال، و، ف) and the suffixes work.
+# Lines starting with # are ignored. Written by AlfaTrade for General Supplies, 2026-12-01.
+أبهر/65
+أمبولة/72
+أنجيو/65
+أورطي/58
+إكس/65
+إيكو/65
+ارتشاح/65
+بروستاتا/65
+حويضة/72
+دوبلر/65
+راي/65
+سونار/65
+عقيدات/61
+عقيدة/72
+فلوروسكوبي/65
+لمفاوي/58
+ليمفاوي/58
+ماموجرافي/65
+ماموجرام/65
+وذمة/72
