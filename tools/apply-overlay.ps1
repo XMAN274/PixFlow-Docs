@@ -1,5 +1,5 @@
 # PixFlow Docs: copies overlay\* over an installed ONLYOFFICE Docs v10.0.0, keeping each replaced file as <file>.upstream,
-# then gives the changed files a new browser cache address. Updated 2026-12-01 (cache tag).
+# then adds the centre's own words and gives the changed files a new browser cache address. Updated 2026-12-01.
 param([Parameter(Mandatory=$true)][string]$ServerDir)
 $ErrorActionPreference = 'Stop'
 $root = Join-Path (Split-Path -Parent $PSScriptRoot) 'overlay'
@@ -15,6 +15,11 @@ Get-ChildItem $root -Recurse -File | ForEach-Object {
     Write-Host "applied $rel"
 }
 Write-Host "PixFlow Docs overlay: $n file(s) applied to $ServerDir"
+
+# The centre's own words are added again on top of the dictionaries just copied (see add-centre-words.ps1).
+if (Test-Path (Join-Path $ServerDir 'dictionaries\pixflow-centre-words.txt')) {
+    & (Join-Path $PSScriptRoot 'add-centre-words.ps1') -ServerDir $ServerDir -NoCacheTag
+}
 
 # Browsers keep web-apps, sdkjs and dictionaries for a year under a versioned address. A new cache tag gives
 # the changed files (for example the medical dictionary) a new address, so every browser fetches them again.

@@ -6,7 +6,7 @@ Mohamed's request (2026-11-30): make PixFlow Docs know medical language, so spel
 |---|---|---|
 | M1 | Medical English spelling dictionary | delivered 2026-12-01 |
 | M2 | Arabic medical and radiology words | delivered 2026-12-01 |
-| M3 | The centre's and the doctor's own words, added from the RIS / PACS | planned |
+| M3 | The centre's own words (names, places, local terms) | delivered 2026-12-01 |
 | M4 | Autocorrect of common report typos, preferred wording, quick phrases | planned |
 | M5 | "PixFlow Docs Medical" name and look | planned |
 
@@ -39,9 +39,21 @@ Mohamed's request (2026-11-30): make PixFlow Docs know medical language, so spel
 - **The test** now covers Arabic too: 149 of 149 terms accepted, and 5 of 5 typos flagged with the right word first.
 - **Live check on MIDO** (2026-12-01, staff test RIS, study 261128001143): ارتشاح، الحويضة، وذمة، عقيدات ليمفاوية، بالسونار، والدوبلر and والماموجرام are no longer underlined, while الرئه، المراره، الطحاال and التهااب are. The test text was then removed through the fields mode.
 
-## M3: words of the centre and of each doctor
+## M3: the centre's own words (delivered)
 
-The editor's own "add to dictionary" keeps words in one browser only. Plan: a screen in the RIS and the PACS for the centre's word list. The server writes it into the dictionary and sets a new cache tag. Words a doctor adds are suggested to the administrator for the centre list.
+- **The word list.** `<server>\dictionaries\pixflow-centre-words.txt` (UTF-8, one word per line, `#` for notes).
+  - A word in Arabic letters goes to the Arabic dictionary; any other word goes to the English one.
+  - A line with a space, a `/` or punctuation is not one word. It is left out and listed.
+- **The tool.** `tools\add-centre-words.ps1 -ServerDir <server> -RestartServices`, run as administrator.
+  - It rebuilds both dictionaries from the PixFlow medical dictionaries plus the words, so removing a word and running again removes it.
+  - It sets a new cache tag and restarts the services.
+- **Updates keep the words.** `apply-overlay.ps1` runs it again after every update.
+- **Checked on MIDO** (2026-12-01, on a copy of the server folder):
+  - Elbaz, Kasr-Alainy, الصاوي and قصرالعيني were added.
+  - "two words", "bad/65" and "د.الصاوي" were refused.
+  - A second run gives the same files.
+  - spylls accepts the new words, and still flags pnuemothorax and الرئه.
+- **Not done: a screen in the RIS / PACS.** Writing into the editor's folder and restarting its services needs administrator rights, which the RIS and PACS services must not have. The editor's own "Add to dictionary" still works for one doctor in one browser.
 
 ## M4: autocorrect and quick phrases
 

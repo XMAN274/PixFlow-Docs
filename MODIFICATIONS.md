@@ -36,3 +36,7 @@ Measured with `tools/test-dictionaries.py`: of 432 radiology report terms, the u
 | `dictionaries/ar/README_pixflow_medical.txt` | Added: what the word list contains, its sources and licenses. |
 
 Measured with `tools/test-dictionaries.py`: of 149 Arabic radiology report terms, the upstream list accepts 129 and this one accepts all 149.
+
+## 2026-12-01: the centre's own words (AlfaTrade for General Supplies)
+
+`tools/add-centre-words.ps1` adds the words in `<server>\dictionaries\pixflow-centre-words.txt` to the two dictionaries (Arabic letters to `ar`, others to `en_US`), rebuilding them from this overlay so a removed word goes away; `tools/apply-overlay.ps1` runs it after every update so the words survive. No upstream file changes beyond the dictionaries above.

@@ -19,6 +19,7 @@ PixFlow Docs is the document editor used by PixFlow PACS and PixFlow RIS to writ
 | `tools/configure-pixflow.ps1` | The deployment settings PixFlow needs (documents fetched from the centre's own network). |
 | `dictionaries/` | The sources of the medical spelling dictionaries: the upstream en_US and Arabic lists, hunspell-en-med-glut (GNU GPL v3), and the PixFlow radiology lists in English and Arabic. |
 | `tools/build-dictionaries.py` | Builds `overlay/dictionaries/en_US/` and `overlay/dictionaries/ar/` from `dictionaries/`. `--check` fails when the overlay is out of date. |
+| `tools/add-centre-words.ps1` | Adds the centre's own words (names, places, local terms) from `<server>\dictionaries\pixflow-centre-words.txt` to the dictionaries; run as administrator with `-RestartServices`. |
 | `tools/test-dictionaries.py` | Checks the dictionary with a Hunspell engine: radiology terms accepted, common misspellings caught with the right suggestion (`pip install spylls`). |
 
 The rest of the program is the unmodified upstream source: <https://github.com/ONLYOFFICE/DocumentServer> (tag `v10.0.0`) and its sub-repositories (`web-apps`, `sdkjs`, `server`, `core`).
