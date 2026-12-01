@@ -14,6 +14,14 @@ ONLYOFFICE Docs, and therefore PixFlow Docs, is licensed under the GNU Affero Ge
 4. **No trademark use.** PixFlow Docs uses its own name and logo. "ONLYOFFICE" appears only to credit the original developer. ONLYOFFICE is a trademark of Ascensio System SIA.
 5. **Non-code content.** Illustrations, icon sets and documentation from upstream are licensed under CC BY-SA 4.0. Any of them that we change stays under CC BY-SA 4.0.
 
+## Third-party word lists
+
+The English spelling dictionary (`overlay/dictionaries/en_US/en_US.dic`) combines:
+
+- the upstream en_US Hunspell list from SCOWL (license in `dictionaries/sources/en_US/license.txt`);
+- **hunspell-en-med-glut** (<https://github.com/Glutanimate/hunspell-en-med-glut>), compiled from OpenMedSpel by R. Robinson of e-MedTools and MTH-Med-Spel-Chek by Rajasekharan N. of MT-Herald, Copyright (C) 2007-2017 its authors, licensed under the **GNU GPL v3** (`dictionaries/sources/en_med_glut/LICENSE-GPL-3.0.txt`). The combined word list is therefore distributed under the GNU GPL v3;
+- the PixFlow radiology list (`dictionaries/pixflow-radiology-en.txt`).
+
 ## Source code offer (AGPL section 13)
 
 Users who interact with PixFlow Docs over a network can get its complete source from this repository, together with the unmodified upstream source at the tag named in [README.md](README.md). The About panel links here.

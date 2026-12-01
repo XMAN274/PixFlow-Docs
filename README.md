@@ -17,6 +17,9 @@ PixFlow Docs is the document editor used by PixFlow PACS and PixFlow RIS to writ
 | `MODIFICATIONS.md` | The list of changes, with dates. |
 | `tools/apply-overlay.ps1` | Applies the overlay to an installed ONLYOFFICE Docs v10.0.0 (Windows), keeping a backup of every replaced file. |
 | `tools/configure-pixflow.ps1` | The deployment settings PixFlow needs (documents fetched from the centre's own network). |
+| `dictionaries/` | The sources of the medical English spelling dictionary: the upstream en_US list, hunspell-en-med-glut (GNU GPL v3) and the PixFlow radiology list. |
+| `tools/build-dictionaries.py` | Builds `overlay/dictionaries/en_US/` from `dictionaries/`. `--check` fails when the overlay is out of date. |
+| `tools/test-dictionaries.py` | Checks the dictionary with a Hunspell engine: radiology terms accepted, common misspellings caught with the right suggestion (`pip install spylls`). |
 
 The rest of the program is the unmodified upstream source: <https://github.com/ONLYOFFICE/DocumentServer> (tag `v10.0.0`) and its sub-repositories (`web-apps`, `sdkjs`, `server`, `core`).
 

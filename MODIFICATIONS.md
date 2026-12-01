@@ -15,3 +15,15 @@ All paths are relative to the installed server folder.
 | `web-apps/apps/documenteditor/main/index.html` | Page title "PixFlow Docs". |
 
 No change to the editing engine (`sdkjs`), the server (`server`) or the converter (`core`).
+
+## 2026-12-01: medical English spelling dictionary (AlfaTrade for General Supplies)
+
+| File | Change |
+|---|---|
+| `dictionaries/en_US/en_US.dic` | Replaced: the upstream en_US word list plus about 88,700 medical and radiology words (hunspell-en-med-glut, GNU GPL v3, and the PixFlow radiology list). Built by `tools/build-dictionaries.py`; see `README_pixflow_medical.txt` beside it. `en_US.aff` is unchanged. |
+| `dictionaries/en_US/README_pixflow_medical.txt` | Added: what the word list contains, its sources and licenses. |
+| `dictionaries/en_US/LICENSE-en_med_glut-GPL-3.0.txt` | Added: the GNU GPL v3 text that comes with hunspell-en-med-glut. |
+
+`tools/apply-overlay.ps1` now also sets a new cache tag (`bin/documentserver-flush-cache.bat`), so browsers fetch the changed files again.
+
+Measured with `tools/test-dictionaries.py`: of 432 radiology report terms, the upstream list accepts 143 and this one accepts all 432. Of 20 common misspellings of radiology words, the upstream list flags 4 with the right suggestion and this one flags 20.
