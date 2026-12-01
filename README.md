@@ -2,7 +2,7 @@
 
 PixFlow Docs is the document editor used by PixFlow PACS and PixFlow RIS to write radiology reports in Word format (.docx), beside the images.
 
-**PixFlow Docs is a modified version of [ONLYOFFICE Docs](https://github.com/ONLYOFFICE/DocumentServer) Community Edition, originally developed by Ascensio System SIA.** It is not affiliated with or endorsed by Ascensio System SIA. ONLYOFFICE is a trademark of Ascensio System SIA.
+**PixFlow Docs (product name: PixFlow Docs Medical) is a modified version of [ONLYOFFICE Docs](https://github.com/ONLYOFFICE/DocumentServer) Community Edition, originally developed by Ascensio System SIA.** It is not affiliated with or endorsed by Ascensio System SIA. ONLYOFFICE is a trademark of Ascensio System SIA.
 
 - Upstream base: ONLYOFFICE Docs **v10.0.0** (build 10.0.0.169, released 2026-10-12)
 - Modified by: AlfaTrade for General Supplies

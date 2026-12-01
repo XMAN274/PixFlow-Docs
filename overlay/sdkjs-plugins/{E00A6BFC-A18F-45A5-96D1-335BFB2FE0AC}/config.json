@@ -1,0 +1,47 @@
+{
+	"name": "PixFlow Medical",
+	"nameLocale": {
+		"ar": "PixFlow الطبي"
+	},
+	"offered": "AlfaTrade for General Supplies",
+	"guid": "asc.{E00A6BFC-A18F-45A5-96D1-335BFB2FE0AC}",
+	"version": "1.0.0",
+
+	"variations": [
+		{
+			"description": "Ready report phrases and the preferred medical wording for radiology reports (PixFlow Docs).",
+			"descriptionLocale": {
+				"ar": "عبارات تقرير جاهزة وتصحيح الصياغة الطبية لتقارير الأشعة (PixFlow Docs)."
+			},
+			"url": "index.html",
+			"icons": [ "resources/light/icon.png", "resources/light/icon@2x.png" ],
+			"icons2": [
+				{
+					"style": "light",
+					"100%": { "normal": "resources/light/icon.png" },
+					"125%": { "normal": "resources/light/icon@1.25x.png" },
+					"150%": { "normal": "resources/light/icon@1.5x.png" },
+					"175%": { "normal": "resources/light/icon@1.75x.png" },
+					"200%": { "normal": "resources/light/icon@2x.png" }
+				},
+				{
+					"style": "dark",
+					"100%": { "normal": "resources/dark/icon.png" },
+					"125%": { "normal": "resources/dark/icon@1.25x.png" },
+					"150%": { "normal": "resources/dark/icon@1.5x.png" },
+					"175%": { "normal": "resources/dark/icon@1.75x.png" },
+					"200%": { "normal": "resources/dark/icon@2x.png" }
+				}
+			],
+			"isViewer": false,
+			"EditorsSupport": [ "word" ],
+			"isVisual": true,
+			"isModal": false,
+			"isInsideMode": true,
+			"initDataType": "none",
+			"initData": "",
+			"isUpdateOleOnResize": false,
+			"buttons": []
+		}
+	]
+}

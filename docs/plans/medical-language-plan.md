@@ -7,8 +7,8 @@ Mohamed's request (2026-11-30): make PixFlow Docs know medical language, so spel
 | M1 | Medical English spelling dictionary | delivered 2026-12-01 |
 | M2 | Arabic medical and radiology words | delivered 2026-12-01 |
 | M3 | The centre's own words (names, places, local terms) | delivered 2026-12-01 |
-| M4 | Autocorrect of common report typos, preferred wording, quick phrases | planned |
-| M5 | "PixFlow Docs Medical" name and look | planned |
+| M4 | Ready report phrases and preferred medical wording (PixFlow Medical plugin) | delivered 2026-12-01 |
+| M5 | The name "PixFlow Docs Medical" | delivered 2026-12-01 |
 
 ## M1: medical English spelling dictionary (delivered)
 
@@ -55,10 +55,24 @@ Mohamed's request (2026-11-30): make PixFlow Docs know medical language, so spel
   - spylls accepts the new words, and still flags pnuemothorax and الرئه.
 - **Not done: a screen in the RIS / PACS.** Writing into the editor's folder and restarting its services needs administrator rights, which the RIS and PACS services must not have. The editor's own "Add to dictionary" still works for one doctor in one browser.
 
-## M4: autocorrect and quick phrases
+## M4: the PixFlow Medical plugin (delivered)
 
-Autocorrect of common report typos and preferred wording (heterogenous → heterogeneous). Quick phrases (normal findings by examination) from the report templates. Dictation inside the editor.
+- `overlay/sdkjs-plugins/{E00A6BFC-A18F-45A5-96D1-335BFB2FE0AC}`: a panel in the editor's Plugins tab («الإضافات» ← «PixFlow الطبي»).
+- **Ready phrases.** Pick the examination (CT brain, chest, abdomen; US abdomen; MRI lumbar spine; chest X-ray; Arabic US abdomen), then click a phrase to write it at the cursor. The phrases are starting points for a normal study, and the doctor reviews every one.
+- **Preferred medical wording.** One button replaces the known forms in the whole document, and only when pressed:
+  - heterogenous → heterogeneous, homogenous → homogeneous, hypoechogenic → hypoechoic, hyperechogenic → hyperechoic;
+  - c/w, s/p, b/l, w/o → their full words;
+  - المراره، الكليه، الغده، الدرقيه، الرئه، طبيعيه → the forms with ة.
+- **Plugins.** The RIS and the PACS now open the editor with plugins on (RIS wave 604). `apply-overlay.ps1` moves the upstream plugins to `sdkjs-plugins-off` (moved, not deleted), so PixFlow Medical is the only one. Several upstream plugins reach the internet (translator, YouTube, OCR, the plugin manager), and report text must not leave the centre's network.
+- **Live check on MIDO** (2026-12-01, staff test RIS, rad01, study 261128001142):
+  - The plugin opened from the Plugins tab.
+  - The first CT brain phrase was written at the cursor.
+  - "Liver heterogenous, s/p cholecystectomy." became "Liver heterogeneous, status post cholecystectomy.".
+  - The test text was then removed.
+- **Not done: dictation inside the editor panel.** It stays on the RIS and PACS report screens, which already write it into the document.
 
-## M5: PixFlow Docs Medical
+## M5: PixFlow Docs Medical (delivered)
 
-The product name and About panel say "PixFlow Docs Medical". Registering it as a trademark is legal work for a lawyer, not for this repository.
+- The window title, the messages and the About panel say "PixFlow Docs Medical", version 10.0.0.169-pf2.
+- The About panel has a line on the medical edition (dictionaries and plugin), and keeps every ONLYOFFICE notice.
+- Registering "PixFlow Docs Medical" as a trademark is legal work for a lawyer (in Egypt, the Trademarks Office of the Ministry of Supply and Internal Trade). It is not part of this repository.

@@ -33,6 +33,7 @@
  *
  * MODIFIED by AlfaTrade for General Supplies for PixFlow Docs, 2026-11-28:
  *   PixFlow Docs is a modified version of ONLYOFFICE Docs by Ascensio System SIA.
+ * MODIFIED again 2026-12-01: the product name PixFlow Docs Medical in the window title and messages.
  *   Source of this modified version: https://github.com/XMAN274/PixFlow-Docs
  * SPDX-License-Identifier: AGPL-3.0-only
  */
@@ -402,12 +403,12 @@ define([
                     });
                 }
 
-                me.defaultTitleText = 'PixFlow Docs';
-                me.warnNoLicense  = (me.warnNoLicense || '').replace(/%1/g, 'PixFlow Docs');
-                me.warnNoResources  = (me.warnNoResources || '').replace(/%1/g, 'PixFlow Docs');
-                me.warnNoLicenseUsers = (me.warnNoLicenseUsers || '').replace(/%1/g, 'PixFlow Docs');
-                me.textNoLicenseTitle = (me.textNoLicenseTitle || '').replace(/%1/g, 'PixFlow Docs');
-                me.textNoResourcesTitle = (me.textNoResourcesTitle || '').replace(/%1/g, 'PixFlow Docs');
+                me.defaultTitleText = 'PixFlow Docs Medical';
+                me.warnNoLicense  = (me.warnNoLicense || '').replace(/%1/g, 'PixFlow Docs Medical');
+                me.warnNoResources  = (me.warnNoResources || '').replace(/%1/g, 'PixFlow Docs Medical');
+                me.warnNoLicenseUsers = (me.warnNoLicenseUsers || '').replace(/%1/g, 'PixFlow Docs Medical');
+                me.textNoLicenseTitle = (me.textNoLicenseTitle || '').replace(/%1/g, 'PixFlow Docs Medical');
+                me.textNoResourcesTitle = (me.textNoResourcesTitle || '').replace(/%1/g, 'PixFlow Docs Medical');
             },
 
             loadConfig: function(data) {

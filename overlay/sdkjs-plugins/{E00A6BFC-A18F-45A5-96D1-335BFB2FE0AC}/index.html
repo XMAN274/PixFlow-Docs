@@ -1,0 +1,37 @@
+<!--
+ PixFlow Medical: a PixFlow Docs plugin (AlfaTrade for General Supplies, 2026-12-01). Part of PixFlow Docs, a modified
+ version of ONLYOFFICE Docs; licensed under the GNU AGPL v3 with the additional terms in the repository's LICENSE.
+-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+	<head>
+		<meta charset="UTF-8">
+		<title>PixFlow Medical</title>
+		<script type="text/javascript" src="./../v1/plugins.js"></script>
+		<script type="text/javascript" src="./../v1/plugins-ui.js"></script>
+		<link rel="stylesheet" href="./../v1/plugins.css">
+		<style>
+			body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; font-size: 12px; margin: 0; padding: 8px; }
+			h3 { font-size: 13px; margin: 10px 0 6px; }
+			select, button { width: 100%; font: inherit; }
+			.phrase { display: block; width: 100%; text-align: start; margin: 3px 0; padding: 5px 6px; border: 1px solid #cfd8e0;
+				border-radius: 4px; background: #fff; cursor: pointer; white-space: normal; line-height: 1.4; }
+			.phrase:hover { background: #eef7fa; }
+			.phrase[dir=ltr] { text-align: left; }
+			.note { color: #5d7280; margin: 6px 0; line-height: 1.5; }
+			#status { margin-top: 6px; color: #0b6c86; min-height: 16px; }
+		</style>
+	</head>
+	<body>
+		<h3>عبارات جاهزة</h3>
+		<div class="note">اختر الفحص، ثم اضغط عبارة لتُكتب عند المؤشر. راجعها وعدّلها كما يلزم.</div>
+		<select id="exam"></select>
+		<div id="phrases"></div>
+		<h3>تصحيح الصياغة الطبية</h3>
+		<div class="note">يستبدل في المستند كله الكلمات المعروفة بصيغتها المفضّلة في تقارير الأشعة (مثل heterogenous إلى heterogeneous، والمراره إلى المرارة).</div>
+		<button id="fixWording" type="button">صحّح الصياغة في المستند</button>
+		<div id="status"></div>
+		<script type="text/javascript" src="scripts/phrases.js"></script>
+		<script type="text/javascript" src="scripts/pixflow-medical.js"></script>
+	</body>
+</html>

@@ -40,3 +40,14 @@ Measured with `tools/test-dictionaries.py`: of 149 Arabic radiology report terms
 ## 2026-12-01: the centre's own words (AlfaTrade for General Supplies)
 
 `tools/add-centre-words.ps1` adds the words in `<server>\dictionaries\pixflow-centre-words.txt` to the two dictionaries (Arabic letters to `ar`, others to `en_US`), rebuilding them from this overlay so a removed word goes away; `tools/apply-overlay.ps1` runs it after every update so the words survive. No upstream file changes beyond the dictionaries above.
+
+## 2026-12-01: PixFlow Medical plugin and the name PixFlow Docs Medical (AlfaTrade for General Supplies)
+
+| File | Change |
+|---|---|
+| `sdkjs-plugins/{E00A6BFC-A18F-45A5-96D1-335BFB2FE0AC}/` | Added: the PixFlow Medical plugin (ready report phrases written at the cursor; the preferred medical wording replaced in the document when the doctor asks). Uses only the plugin API (`PasteText`, `SearchAndReplace`). |
+| `web-apps/apps/common/main/lib/view/About.js` | The About panel says PixFlow Docs Medical, version `10.0.0.169-pf2`, with a line on the medical edition. All notices kept. |
+| `web-apps/apps/documenteditor/main/app/controller/Main.js` | The window title and licence messages say "PixFlow Docs Medical". |
+| `web-apps/apps/documenteditor/main/index.html` | Page title "PixFlow Docs Medical". |
+
+`tools/apply-overlay.ps1` moves the upstream plugins (and the plugin manager) to `sdkjs-plugins-off` (moved, not deleted), so PixFlow Medical is the only plugin.

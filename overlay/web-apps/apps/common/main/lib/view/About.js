@@ -34,6 +34,8 @@
  * MODIFIED by AlfaTrade for General Supplies for PixFlow Docs, 2026-11-28:
  *   PixFlow Docs is a modified version of ONLYOFFICE Docs by Ascensio System SIA.
  *   Source of this modified version: https://github.com/XMAN274/PixFlow-Docs
+ * MODIFIED again 2026-12-01: the product name PixFlow Docs Medical, version 10.0.0.169-pf2, and the line on
+ *   the medical edition (medical dictionaries and the PixFlow Medical plugin).
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 /**
@@ -58,7 +60,7 @@ define([
         initialize: function(options) {
             Common.UI.BaseView.prototype.initialize.call(this,arguments);
 
-            this.txtVersionNum = '10.0.0.169-pf1';
+            this.txtVersionNum = '10.0.0.169-pf2';
 
             !(/\s$/.test(this.txtAddress)) && (this.txtAddress += " ");
             !(/\s$/.test(this.txtMail)) && (this.txtMail += " ");
@@ -68,10 +70,10 @@ define([
             this.template = _.template([
                 '<table id="id-about-licensor-logo" cols="1" style="width: 100%; margin-top: 20px;">',
                     '<tr>',
-                        '<td align="center"><img src="../../common/main/resources/img/header/pixflow-docs-mark.png" alt="PixFlow Docs" style="width:64px;height:64px;"></td>',
+                        '<td align="center"><img src="../../common/main/resources/img/header/pixflow-docs-mark.png" alt="PixFlow Docs Medical" style="width:64px;height:64px;"></td>',
                     '</tr>',
                     '<tr>',
-                        '<td align="center"><label class="asc-about-version">PIXFLOW DOCS</label></td>',
+                        '<td align="center"><label class="asc-about-version">PIXFLOW DOCS MEDICAL</label></td>',
                     '</tr>',
                     '<tr>',
                         '<td align="center"><label class="asc-about-version" id="id-about-licensor-version-name">' + this.txtVersion + this.txtVersionNum + '</label></td>',
@@ -83,9 +85,10 @@ define([
                     '</tr>',
                     '<tr>',
                         '<td colspan="3" align="center" class="padding-small" id="id-about-pixflow-notices" style="max-width:420px;line-height:1.5;">',
-                        '<label class="asc-about-desc">PixFlow Docs is a <b>modified version</b> of ONLYOFFICE Docs, originally developed by Ascensio System SIA (www.onlyoffice.com).</label><br>',
+                        '<label class="asc-about-desc">Medical edition: medical English and Arabic spelling dictionaries, and the PixFlow Medical plugin (ready report phrases, preferred medical wording).</label><br>',
+                        '<label class="asc-about-desc">PixFlow Docs Medical is a <b>modified version</b> of ONLYOFFICE Docs, originally developed by Ascensio System SIA (www.onlyoffice.com).</label><br>',
                         '<label class="asc-about-desc">Modified by <%= publishername %>, first modified 2026-11-28.</label><br>',
-                        '<label class="asc-about-desc">ONLYOFFICE is a trademark of Ascensio System SIA. PixFlow Docs is not affiliated with or endorsed by Ascensio System SIA.</label>',
+                        '<label class="asc-about-desc">ONLYOFFICE is a trademark of Ascensio System SIA. PixFlow Docs Medical is not affiliated with or endorsed by Ascensio System SIA.</label>',
                         '</td>',
                     '</tr>',
                     '<tr>',

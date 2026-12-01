@@ -1,5 +1,6 @@
 # PixFlow Docs: copies overlay\* over an installed ONLYOFFICE Docs v10.0.0, keeping each replaced file as <file>.upstream,
-# then adds the centre's own words and gives the changed files a new browser cache address. Updated 2026-12-01.
+# keeps only the PixFlow Medical plugin, adds the centre's own words and gives the changed files a new browser cache
+# address. Updated 2026-12-01.
 param([Parameter(Mandatory=$true)][string]$ServerDir)
 $ErrorActionPreference = 'Stop'
 $root = Join-Path (Split-Path -Parent $PSScriptRoot) 'overlay'
@@ -15,6 +16,22 @@ Get-ChildItem $root -Recurse -File | ForEach-Object {
     Write-Host "applied $rel"
 }
 Write-Host "PixFlow Docs overlay: $n file(s) applied to $ServerDir"
+
+# PixFlow Docs ships only its own plugin (PixFlow Medical). The upstream plugins (translator, YouTube, OCR, the plugin
+# manager and the others) are moved aside to sdkjs-plugins-off, not deleted: several of them reach the internet, and a
+# medical editor on the centre's network must not send report text out.
+$plugins = Join-Path $ServerDir 'sdkjs-plugins'
+$ours = @(Get-ChildItem (Join-Path $root 'sdkjs-plugins') -Directory -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })
+if (Test-Path $plugins) {
+    $off = Join-Path $ServerDir 'sdkjs-plugins-off'
+    Get-ChildItem $plugins -Directory | Where-Object { ($_.Name -like '{*}' -or $_.Name -eq 'marketplace') -and $ours -notcontains $_.Name } | ForEach-Object {
+        New-Item -ItemType Directory -Force $off | Out-Null
+        $target = Join-Path $off $_.Name
+        if (Test-Path $target) { Remove-Item $target -Recurse -Force }
+        Move-Item $_.FullName $target
+        Write-Host "PixFlow Docs overlay: plugin $($_.Name) moved to sdkjs-plugins-off"
+    }
+}
 
 # The centre's own words are added again on top of the dictionaries just copied (see add-centre-words.ps1).
 if (Test-Path (Join-Path $ServerDir 'dictionaries\pixflow-centre-words.txt')) {
