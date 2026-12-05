@@ -16,7 +16,7 @@ PixFlow Docs is the document editor used by PixFlow PACS and PixFlow RIS to writ
 | `overlay/` | Every upstream file we changed or added, at its path inside the installed server. Each changed file says so in its header, with the date. |
 | `MODIFICATIONS.md` | The list of changes, with dates. |
 | `tools/apply-overlay.ps1` | Applies the overlay to an installed ONLYOFFICE Docs v10.0.0 (Windows), keeping a backup of every replaced file. |
-| `tools/configure-pixflow.ps1` | The deployment settings PixFlow needs (documents fetched from the centre's own network). |
+| `tools/configure-pixflow.ps1` | The deployment settings PixFlow needs: documents fetched from the centre's own network, and the editor bound to this machine only (docservice on 127.0.0.1:8000, the proxy on 127.0.0.1 and [::1]). |
 | `dictionaries/` | The sources of the medical spelling dictionaries: the upstream en_US and Arabic lists, hunspell-en-med-glut (GNU GPL v3), and the PixFlow radiology lists in English and Arabic. |
 | `tools/build-dictionaries.py` | Builds `overlay/dictionaries/en_US/` and `overlay/dictionaries/ar/` from `dictionaries/`. `--check` fails when the overlay is out of date. |
 | `tools/add-centre-words.ps1` | Adds the centre's own words (names, places, local terms) from `<server>\dictionaries\pixflow-centre-words.txt` to the dictionaries; run as administrator with `-RestartServices`. |
@@ -42,4 +42,4 @@ The rest of the program is the unmodified upstream source: <https://github.com/O
 ## Security notes for an installation
 
 - JWT is on by default, with a random secret in `config\local.json`. The integrating program signs every editor configuration with it and verifies every callback.
-- The internal document service port (8000) must not be reachable from the network. Expose only the proxy port.
+- After `configure-pixflow.ps1`, neither the internal document service (8000) nor the proxy (6610) listens on the network: both answer on this machine only. Browsers reach the editor through the PACS's or the RIS's own `/pixflow-docs` proxy. If the editor must run on another machine than the product, change the listen addresses deliberately and protect them with the firewall.
