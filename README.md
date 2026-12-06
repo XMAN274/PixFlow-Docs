@@ -16,7 +16,8 @@ PixFlow Docs is the document editor used by PixFlow PACS and PixFlow RIS to writ
 | `overlay/` | Every upstream file we changed or added, at its path inside the installed server. Each changed file says so in its header, with the date. |
 | `MODIFICATIONS.md` | The list of changes, with dates. |
 | `tools/apply-overlay.ps1` | Applies the overlay to an installed ONLYOFFICE Docs v10.0.0 (Windows), keeping a backup of every replaced file. |
-| `tools/configure-pixflow.ps1` | The deployment settings PixFlow needs: documents fetched from the centre's own network, and the editor bound to this machine only (docservice on 127.0.0.1:8000, the proxy on 127.0.0.1 and [::1]). |
+| `tools/configure-pixflow.ps1` | The deployment settings PixFlow needs: documents fetched from the centre's own network, the editor bound to this machine only (docservice on 127.0.0.1:8000, the proxy on 127.0.0.1 and [::1]), and the PixFlow Docs name and icon in the Start Menu and Apps and features. |
+| `tools/pixflow-docs.ico` | The PixFlow Docs icon (16, 32, 48 and 256 px), made from the PixFlow mark in `assets/`. |
 | `dictionaries/` | The sources of the medical spelling dictionaries: the upstream en_US and Arabic lists, hunspell-en-med-glut (GNU GPL v3), and the PixFlow radiology lists in English and Arabic. |
 | `tools/build-dictionaries.py` | Builds `overlay/dictionaries/en_US/` and `overlay/dictionaries/ar/` from `dictionaries/`. `--check` fails when the overlay is out of date. |
 | `tools/add-centre-words.ps1` | Adds the centre's own words (names, places, local terms) from `<server>\dictionaries\pixflow-centre-words.txt` to the dictionaries; run as administrator with `-RestartServices`. |
@@ -38,6 +39,8 @@ The rest of the program is the unmodified upstream source: <https://github.com/O
    powershell -ExecutionPolicy Bypass -File tools\apply-overlay.ps1 -ServerDir C:\PixFlowDocs\server
    powershell -ExecutionPolicy Bypass -File tools\configure-pixflow.ps1 -ServerDir C:\PixFlowDocs\server
    ```
+
+   `configure-pixflow.ps1` also removes the upstream "ONLYOFFICE" Start Menu items and shows the editor in Apps and features as "PixFlow Docs Medical &lt;version&gt;" with `tools/pixflow-docs.ico` (publisher: PixFlow, based on ONLYOFFICE Docs by Ascensio System SIA). The uninstaller is unchanged. Without administrator rights this step is skipped with a warning.
 
 ## Security notes for an installation
 

@@ -30,4 +30,4 @@ Users who interact with PixFlow Docs over a network can get its complete source 
 
 ## PixFlow artwork
 
-The PixFlow mark (`overlay/.../pixflow-docs-mark.png`, and the image inside `header-logo_s.svg` / `dark-logo_s.svg`) is a trademark of AlfaTrade for General Supplies. It is included so the build is complete. Its inclusion grants no trademark rights.
+The PixFlow mark (`overlay/.../pixflow-docs-mark.png`, and the image inside `header-logo_s.svg` / `dark-logo_s.svg`, and `tools/pixflow-docs.ico`) is a trademark of AlfaTrade for General Supplies. It is included so the build is complete. Its inclusion grants no trademark rights.
