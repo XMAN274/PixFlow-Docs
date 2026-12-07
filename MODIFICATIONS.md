@@ -63,3 +63,6 @@ Measured with `tools/test-dictionaries.py`: of 149 Arabic radiology report terms
 Note on the 2026-11-28 entry: it names version `10.0.0.169-pf1`; the 2026-12-01 entry changed it to `-pf2`, and this entry to `-pf3`.
 
 Known and left as upstream: the window titles of the spreadsheet, presentation, PDF and Visio editors still say "ONLYOFFICE" (PixFlow uses only the document editor), and the Help, Feedback and Support links and the licence-error "Buy now" / "Contact sales" buttons still open onlyoffice.com addresses.
+## 2026-12-07: the JWT secret protected (AlfaTrade for General Supplies)
+
+No upstream file changes. `tools/configure-pixflow.ps1` now, from an administrator PowerShell, gives `<server>\config` (which holds the JWT secret in `local.json`) full control for Administrators and SYSTEM only, read only for the account the Ds* services run as and for the PixFlow programs that read the secret (the `PixFlowPacsApi`, `PixFlowRisApi` and `PixFlowRisWeb` services when installed, others with `-SecretReaders`), and removes the inherited rules (on a data drive: Authenticated Users Modify, Users Read). The editor does not write into `config\` (its runtime settings go to `C:\ProgramData\ONLYOFFICE\Data\runtime.json`). The script also writes `local.json`, `ds.conf` and `http-common.conf` only when their content changes.

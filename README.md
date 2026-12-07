@@ -45,4 +45,5 @@ The rest of the program is the unmodified upstream source: <https://github.com/O
 ## Security notes for an installation
 
 - JWT is on by default, with a random secret in `config\local.json`. The integrating program signs every editor configuration with it and verifies every callback.
+- `configure-pixflow.ps1`, run as administrator, lets only Administrators and SYSTEM change `config\` and only the editor's services and the PixFlow programs that need the secret (PACS API, RIS API and Web services, or accounts given with `-SecretReaders`) read it. Run it again after installing the PACS or the RIS as a service, so their account is added.
 - After `configure-pixflow.ps1`, neither the internal document service (8000) nor the proxy (6610) listens on the network: both answer on this machine only. Browsers reach the editor through the PACS's or the RIS's own `/pixflow-docs` proxy. If the editor must run on another machine than the product, change the listen addresses deliberately and protect them with the firewall.
