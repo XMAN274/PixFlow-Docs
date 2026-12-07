@@ -21,6 +21,8 @@ PixFlow Docs is the document editor used by PixFlow PACS and PixFlow RIS to writ
 | `dictionaries/` | The sources of the medical spelling dictionaries: the upstream en_US and Arabic lists, hunspell-en-med-glut (GNU GPL v3), and the PixFlow radiology lists in English and Arabic. |
 | `tools/build-dictionaries.py` | Builds `overlay/dictionaries/en_US/` and `overlay/dictionaries/ar/` from `dictionaries/`. `--check` fails when the overlay is out of date. |
 | `tools/add-centre-words.ps1` | Adds the centre's own words (names, places, local terms) from `<server>\dictionaries\pixflow-centre-words.txt` to the dictionaries; run as administrator with `-RestartServices`. |
+| `installer/` | The standalone PixFlow Docs setup: `PixFlow-Docs.iss` (Inno Setup) and `build-installer.ps1`. See "Standalone setup" below. |
+| `tools/install-pixflow-docs.ps1`, `tools/uninstall-pixflow-docs.ps1` | What that setup runs on the machine: install (editor, overlay, settings, services, firewall, health check) and uninstall. |
 | `tools/test-dictionaries.py` | Checks the dictionary with a Hunspell engine: radiology terms accepted, common misspellings caught with the right suggestion (`pip install spylls`). |
 
 The rest of the program is the unmodified upstream source: <https://github.com/ONLYOFFICE/DocumentServer> (tag `v10.0.0`) and its sub-repositories (`web-apps`, `sdkjs`, `server`, `core`).
@@ -41,6 +43,25 @@ The rest of the program is the unmodified upstream source: <https://github.com/O
    ```
 
    `configure-pixflow.ps1` also removes the upstream "ONLYOFFICE" Start Menu items and shows the editor in Apps and features as "PixFlow Docs Medical &lt;version&gt;" with `tools/pixflow-docs.ico` (publisher: PixFlow, based on ONLYOFFICE Docs by Ascensio System SIA). The uninstaller is unchanged. Without administrator rights this step is skipped with a warning.
+
+## Standalone setup
+
+`PixFlowDocs-Setup-<version>.exe` installs the editor on its own, only on the machines that need it (for example for a site that already runs the PACS, the RIS or the LIS without it). It shows one entry in Apps and features, "PixFlow Docs Medical &lt;version&gt;", and no Start Menu or desktop shortcuts.
+
+What it does, as administrator (`tools/install-pixflow-docs.ps1`, log in `%ProgramData%\PixFlow Docs\logs\`):
+
+1. Looks for an editor already installed: the folder of the `DsDocServiceSvc` service, then `%ProgramFiles%\PixFlow Docs\server`, then `%ProgramFiles%\ONLYOFFICE\DocumentServer`. If one is there, it is used and the editor's setup is not run.
+2. Otherwise runs the official ONLYOFFICE Docs setup it carries (checked: signed by Ascensio System SIA) silently into `%ProgramFiles%\PixFlow Docs\server`, port 6610.
+3. Applies the overlay and `configure-pixflow.ps1` (this machine only, the JWT secret locked). The upstream Apps-and-features entry of an editor it installed is hidden, so Windows shows one entry.
+4. Turns the demo service off, sets the three editor services to start with Windows and restarts them.
+5. Adds the firewall rule "PixFlow Docs (local only)": inbound TCP 6610 and 8000 blocked.
+6. Waits until `http://127.0.0.1:6610/healthcheck` answers `true` (up to 5 minutes) and shows the result on the last page.
+
+Options: `/SERVERDIR="<folder>"`, `/PORT=<port>`, `/SECRETREADERS="DOMAIN\account,..."` (accounts of programs that read the secret but are not the PACS / RIS services), and Inno's `/VERYSILENT /LOG=<file>`. The exit code is 0 when the editor answers, 2 when it is installed but not answering, 3 when the install failed, 4 when there is no editor and none in the setup. `install-pixflow-docs.ps1 -DetectOnly` shows what it would do and changes nothing.
+
+Uninstalling removes the firewall rule and the PixFlow Docs folder, and runs the editor's own uninstaller silently only if this setup installed the editor. The document editor of the PACS, the RIS and the LIS stops working on that machine.
+
+To build it: Inno Setup 6 or later, and the official `onlyoffice-documentserver-10.0.0.exe` next to this repository's folder, then `powershell -ExecutionPolicy Bypass -File installer\build-installer.ps1`. The output goes to `..\dist\`. Neither the official setup nor the output is kept in the repository. The version comes from `txtVersionNum` in `overlay/web-apps/apps/common/main/lib/view/About.js`.
 
 ## Security notes for an installation
 

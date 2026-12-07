@@ -1,0 +1,5 @@
+# Built setups and the official editor setup are not part of the repository.
+/dist/
+*.exe
+# Written by tools\install-pixflow-docs.ps1 next to the installed overlay.
+/install-state.json

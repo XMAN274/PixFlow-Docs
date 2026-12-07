@@ -9,7 +9,9 @@
 #    removes the upstream Start Menu items "ONLYOFFICE\Open ONLYOFFICE Document Server demo.url" (the demo is off) and
 #    "ONLYOFFICE\Uninstall ONLYOFFICE Document Server.lnk", and names the Apps-and-features entry "PixFlow Docs Medical
 #    <version>" with the PixFlow icon (copied to <ServerDir>\pixflow-docs.ico). The uninstaller itself is unchanged.
-#    -StartMenuDir and -UninstallKey point this step elsewhere for tests.
+#    -StartMenuDir and -UninstallKey point this step elsewhere for tests. With -HideUpstreamEntry (used by the
+#    standalone PixFlow Docs setup, which has its own Apps-and-features entry) the upstream entry is hidden instead
+#    (SystemComponent = 1), so Windows shows one entry, not two.
 # 4. Protects the JWT secret (needs an administrator PowerShell; skipped with a warning otherwise): <ServerDir>\config
 #    gets Administrators and SYSTEM full control, read only for the account the Ds* services run as and for the PixFlow
 #    programs that read the secret (the PixFlowPacsApi, PixFlowRisApi and PixFlowRisWeb services when installed; add
@@ -21,6 +23,7 @@ param(
     [string]$StartMenuDir = [Environment]::GetFolderPath('CommonPrograms'),
     [string]$UninstallKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\ONLYOFFICE DocumentServer_is1',
     [string[]]$SecretReaders = @(),
+    [switch]$HideUpstreamEntry,
     [switch]$SkipAdminCheck
 )
 $ErrorActionPreference = 'Stop'
@@ -134,6 +137,10 @@ else {
         $norm = { param($x) ([string]$x).Trim().TrimEnd('\').ToLowerInvariant() }
         if ((& $norm $u.InstallLocation) -ne (& $norm ([IO.Path]::GetFullPath($ServerDir)))) {
             Write-Host "Apps and features: entry left alone, it belongs to $($u.InstallLocation)"
+        }
+        elseif ($HideUpstreamEntry) {
+            if ($u.SystemComponent -eq 1) { Write-Host 'Apps and features: upstream entry already hidden (PixFlow Docs setup has its own)' }
+            else { New-ItemProperty -LiteralPath $UninstallKey -Name SystemComponent -Value 1 -PropertyType DWord -Force | Out-Null; Write-Host 'Apps and features: upstream entry hidden (SystemComponent = 1); the PixFlow Docs setup has its own entry' }
         }
         else {
             $icoSrc = Join-Path $PSScriptRoot 'pixflow-docs.ico'
