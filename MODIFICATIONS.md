@@ -51,3 +51,15 @@ Measured with `tools/test-dictionaries.py`: of 149 Arabic radiology report terms
 | `web-apps/apps/documenteditor/main/index.html` | Page title "PixFlow Docs Medical". |
 
 `tools/apply-overlay.ps1` moves the upstream plugins (and the plugin manager) to `sdkjs-plugins-off` (moved, not deleted), so PixFlow Medical is the only plugin.
+
+## 2026-12-07: larger PixFlow mark (AlfaTrade for General Supplies)
+
+| File | Change |
+|---|---|
+| `web-apps/apps/common/main/resources/img/header/header-logo_s.svg` | The PixFlow mark fills the full 20 px height of the header logo box (was 16 px); the SVG is 86 x 20, the size of that box in `app.css`. The header shows the PixFlow mark and the name "PixFlow Docs", light text. |
+| `web-apps/apps/common/main/resources/img/header/dark-logo_s.svg` | The same, dark text. |
+| `web-apps/apps/common/main/lib/view/About.js` | The PixFlow mark in the About panel is 96 px wide (was 64 px). Version `10.0.0.169-pf3`. The notices (original developer, modified version and date, trademark, license link, source link) are unchanged. |
+
+Note on the 2026-11-28 entry: it names version `10.0.0.169-pf1`; the 2026-12-01 entry changed it to `-pf2`, and this entry to `-pf3`.
+
+Known and left as upstream: the window titles of the spreadsheet, presentation, PDF and Visio editors still say "ONLYOFFICE" (PixFlow uses only the document editor), and the Help, Feedback and Support links and the licence-error "Buy now" / "Contact sales" buttons still open onlyoffice.com addresses.

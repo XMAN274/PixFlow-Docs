@@ -36,6 +36,7 @@
  *   Source of this modified version: https://github.com/XMAN274/PixFlow-Docs
  * MODIFIED again 2026-12-01: the product name PixFlow Docs Medical, version 10.0.0.169-pf2, and the line on
  *   the medical edition (medical dictionaries and the PixFlow Medical plugin).
+ * MODIFIED again 2026-12-07: the PixFlow mark shown at 96 px (was 64 px), version 10.0.0.169-pf3. All notices unchanged.
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 /**
@@ -60,7 +61,7 @@ define([
         initialize: function(options) {
             Common.UI.BaseView.prototype.initialize.call(this,arguments);
 
-            this.txtVersionNum = '10.0.0.169-pf2';
+            this.txtVersionNum = '10.0.0.169-pf3';
 
             !(/\s$/.test(this.txtAddress)) && (this.txtAddress += " ");
             !(/\s$/.test(this.txtMail)) && (this.txtMail += " ");
@@ -70,7 +71,7 @@ define([
             this.template = _.template([
                 '<table id="id-about-licensor-logo" cols="1" style="width: 100%; margin-top: 20px;">',
                     '<tr>',
-                        '<td align="center"><img src="../../common/main/resources/img/header/pixflow-docs-mark.png" alt="PixFlow Docs Medical" style="width:64px;height:64px;"></td>',
+                        '<td align="center"><img src="../../common/main/resources/img/header/pixflow-docs-mark.png" alt="PixFlow Docs Medical" style="width:96px;height:auto;"></td>',
                     '</tr>',
                     '<tr>',
                         '<td align="center"><label class="asc-about-version">PIXFLOW DOCS MEDICAL</label></td>',
