@@ -1,0 +1,105 @@
+# PixFlow laboratory and pathology word list (English), added to the en_US spelling dictionary by
+# tools/build-dictionaries.py. Only words the medical en_US list (upstream + hunspell-en-med-glut + the PixFlow radiology
+# list) did not accept: British spellings, plurals, test names and abbreviations, organisms, and immunohistochemistry
+# and staging codes. One word per line; a /flags suffix uses the en_US.aff flags (/S plural).
+# Lines starting with # are ignored. Compiled by AlfaTrade for General Supplies from common laboratory and pathology
+# report usage, 2026-12-07.
+#
+# Haematology and coagulation
+haematocrit/S
+leucocyte/S
+leucocytosis
+leucopenia
+leucocyturia
+thrombocyte/S
+reticulocytosis
+elliptocyte/S
+myelocyte/S
+metamyelocyte/S
+promyelocyte/S
+myeloblast/S
+normoblast/S
+haemolysis
+haemolyse/DS
+haemolysed
+haemolytic
+haemostasis
+haemostatic
+haemophilia
+haemoglobinopathy
+thalassaemia
+lipaemia
+lipaemic
+heparinised
+RDW
+MPV
+FBC
+# Clinical chemistry, endocrinology and tumour markers
+ionised
+eGFR
+GGTP
+HbA1c
+procalcitonin
+hs
+hs-CRP
+T3
+T4
+FT3
+FT4
+LH
+HOMA
+HOMA-IR
+CA
+CA-125
+CA19-9
+CA15-3
+C3
+C4
+# Serology and microbiology
+HBc
+anti-HBc
+Clostridioides
+ESBL/S
+carbapenemase/S
+# Semen analysis
+asthenozoospermia
+# Histopathology and cytology
+haematoxylin
+IHC
+Ki
+Ki-67
+HER2
+CK5
+CK7
+CK20
+p16
+p53
+CD3
+CD20
+CD34
+CD45
+CD68
+CD117
+TTF-1
+PAX8
+GATA3
+S100
+pT1
+pT2
+pT3
+pT4
+pN0
+pN1
+pN2
+pM0
+pM1
+koilocyte/S
+LSIL
+HSIL
+ASC
+ASC-US
+ASC-H
+# Words of the PixFlow Medical plugin's ready phrases
+mL
+NILM
+visualised

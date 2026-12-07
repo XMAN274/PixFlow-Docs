@@ -1,0 +1,40 @@
+# PixFlow laboratory and pathology word list (Arabic), added to the Arabic spelling dictionary by
+# tools/build-dictionaries.py. Only words of Egyptian laboratory and pathology reports that the Arabic list (Ayaspell +
+# the PixFlow radiology list) did not accept. One word per line with the Ayaspell flag alias of an upstream word of the
+# same kind, so the prefixes (ال، بال، و، ف) and the suffixes work:
+#   /65 masculine noun (like بروتين، مليمتر)   /67 like صوديوم   /72 feminine noun (like حصوة)
+#   /58 relative adjective (like دموي)         /61 feminine plural (like بكتيريا، سيارات)   /106 like بلهارسيا
+# Lines starting with # are ignored. Compiled by AlfaTrade for General Supplies from common report usage, 2026-12-07.
+#
+# Blood tests and chemistry (like بروتين)
+هيموجلوبين/65
+هيماتوكريت/65
+فيريتين/65
+كرياتينين/65
+بيليروبين/65
+كوليسترول/65
+بروثرومبين/65
+إنزيم/65
+إنزيمات/61
+يوريك/65
+يوريا/106
+ريسس/65
+# Elements (like صوديوم)
+كالسيوم/67
+ماغنسيوم/67
+# Urine and stool
+يورات/61
+جيارديا/106
+# Units (like مليمتر)
+ملليجرام/65
+ديسيلتر/65
+مليمول/65
+# Immunology and pathology
+مستضد/65
+هستوباثولوجي/65
+نسيجي/58
+صبغات/61
+سرطانة/72
+تنكرز/65
+تنسج/65
+نقائل/65

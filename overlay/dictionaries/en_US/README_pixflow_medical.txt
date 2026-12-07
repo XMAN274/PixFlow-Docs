@@ -2,7 +2,7 @@ PixFlow Docs medical English spelling dictionary
 =================================================
 
 This en_US.dic replaces the en_US word list of ONLYOFFICE Docs v10.0.0 in PixFlow Docs.
-It is built by tools/build-dictionaries.py from three lists, each word kept once:
+It is built by tools/build-dictionaries.py from four lists, each word kept once:
 
 1. The upstream en_US Hunspell word list (SCOWL, http://wordlist.sourceforge.net).
    License: see license.txt and README_en_US.txt in this folder (unchanged upstream files).

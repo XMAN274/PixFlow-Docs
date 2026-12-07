@@ -10,7 +10,8 @@
 #                                      + dictionaries/pixflow-radiology-ar.txt
 # Each entry is kept once, upstream entries first and unchanged. The .aff files are the upstream ones, unchanged:
 # this script checks that every flag the added lists use exists in them.
-# Written by AlfaTrade for General Supplies, 2026-12-01 (English), extended 2026-12-01 (Arabic).
+# Written by AlfaTrade for General Supplies, 2026-12-01 (English), extended 2026-12-01 (Arabic) and 2026-12-07\
+# (laboratory and pathology lists).
 import os
 import re
 import sys
@@ -23,7 +24,7 @@ README_EN = """PixFlow Docs medical English spelling dictionary
 =================================================
 
 This en_US.dic replaces the en_US word list of ONLYOFFICE Docs v10.0.0 in PixFlow Docs.
-It is built by tools/build-dictionaries.py from three lists, each word kept once:
+It is built by tools/build-dictionaries.py from four lists, each word kept once:
 
 1. The upstream en_US Hunspell word list (SCOWL, http://wordlist.sourceforge.net).
    License: see license.txt and README_en_US.txt in this folder (unchanged upstream files).
@@ -43,7 +44,7 @@ README_AR = """PixFlow Docs Arabic medical spelling dictionary
 ================================================
 
 This ar.dic replaces the Arabic word list of ONLYOFFICE Docs v10.0.0 in PixFlow Docs.
-It is built by tools/build-dictionaries.py from two lists:
+It is built by tools/build-dictionaries.py from three lists:
 
 1. The upstream Arabic Hunspell word list (Ayaspell, Mohamed Kebdani and Taha Zerrouki; packaged by Ahmad Farghal),
    unchanged and in its original order. License: GPL 2.0 or later / LGPL 2.1 or later / MPL 1.1 (see COPYING.txt,
@@ -73,7 +74,8 @@ def build_english():
                 if line.strip() and not line[0].isspace() and not line.startswith('#')]
     medical = [line.strip() for line in lines_of(os.path.join(SRC, 'sources', 'en_med_glut', 'en_med_glut.dic'))[1:]
                if line.strip() and not line[0].isspace() and not line.startswith('#')]
-    added = medical + added_entries(os.path.join(SRC, 'pixflow-radiology-en.txt'))
+    added = medical + added_entries(os.path.join(SRC, 'pixflow-radiology-en.txt')) \
+        + added_entries(os.path.join(SRC, 'pixflow-lab-en.txt'))
     aff = open(os.path.join(SRC, 'sources', 'en_US', 'en_US.aff'), encoding='utf-8').read()
     flags = set(re.findall(r'^(?:PFX|SFX)\s+(\S)\s+[YN]\s+\d+', aff, re.M)) | {'c', 'n', 'm', 'p', 't'}
     bad = sorted({e for e in added if '/' in e and set(e.split('/', 1)[1]) - flags})
@@ -106,7 +108,8 @@ def build_arabic():
     aff = open(os.path.join(SRC, 'sources', 'ar', 'ar.aff'), encoding='utf-8').read()
     aliases = int(re.search(r'^AF\s+(\d+)', aff, re.M).group(1))
     added = []
-    for entry in added_entries(os.path.join(SRC, 'pixflow-radiology-ar.txt')):
+    for entry in added_entries(os.path.join(SRC, 'pixflow-radiology-ar.txt')) \
+            + added_entries(os.path.join(SRC, 'pixflow-lab-ar.txt')):
         if '/' not in entry or not entry.split('/', 1)[1].isdigit() or not 1 <= int(entry.split('/', 1)[1]) <= aliases:
             raise SystemExit('ar: "%s" needs a flag alias between 1 and %d (FLAG long with AF aliases)' % (entry, aliases))
         if entry not in existing:

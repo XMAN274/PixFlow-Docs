@@ -1,4 +1,4 @@
-# PixFlow Docs: medical language plan (M1–M5)
+# PixFlow Docs: medical language plan (M1–M6)
 
 Mohamed's request (2026-11-30): make PixFlow Docs know medical language, so spelling correction understands radiology reports, and make it part of our own medical product line.
 
@@ -9,6 +9,7 @@ Mohamed's request (2026-11-30): make PixFlow Docs know medical language, so spel
 | M3 | The centre's own words (names, places, local terms) | delivered 2026-12-01 |
 | M4 | Ready report phrases and preferred medical wording (PixFlow Medical plugin) | delivered 2026-12-01 |
 | M5 | The name "PixFlow Docs Medical" | delivered 2026-12-01 |
+| M6 | Laboratory and pathology words and phrases, Arabic paragraph direction | delivered 2026-12-07 |
 
 ## M1: medical English spelling dictionary (delivered)
 
@@ -76,3 +77,19 @@ Mohamed's request (2026-11-30): make PixFlow Docs know medical language, so spel
 - The window title, the messages and the About panel say "PixFlow Docs Medical", version 10.0.0.169-pf2.
 - The About panel has a line on the medical edition (dictionaries and plugin), and keeps every ONLYOFFICE notice.
 - Registering "PixFlow Docs Medical" as a trademark is legal work for a lawyer (in Egypt, the Trademarks Office of the Ministry of Supply and Internal Trade). It is not part of this repository.
+
+## M6: laboratory and pathology (delivered 2026-12-07, version pf4)
+
+Mohamed's decision (2026-12-07): the standalone PixFlow Docs setup waits for the laboratory and pathology content, so the first release covers the PACS, the RIS and the LIS.
+
+- **Measured first.** Test sets `tests/dictionaries/lab-terms.txt` (492 English terms: haematology, coagulation, chemistry, endocrinology, tumour markers, serology, microbiology with organisms and antibiotics, urinalysis, semen, histopathology, immunohistochemistry, cytology) and `lab-terms-ar.txt` (205 Arabic report terms), each with a typo list.
+  - English: upstream 161, pf3 433 (hunspell-en-med-glut already covers most), pf4 492.
+  - Arabic: upstream 168, pf3 172, pf4 205.
+- **What was added.** Only what was missing: `dictionaries/pixflow-lab-en.txt` (92 entries) and `dictionaries/pixflow-lab-ar.txt` (27 words with flag aliases, as in M2). Our own compilation; no third-party word list copied.
+- **Phrases.** The PixFlow Medical exam list is grouped: radiology, laboratory (CBC, chemistry, coagulation, urinalysis, culture, Arabic), pathology (histopathology, cytology, Arabic). Every phrase word is accepted by the pf4 dictionaries (checked with spylls), except the deliberate "wrong" forms of the wording list.
+- **Arabic paragraph direction.** The builder API has `ApiParagraph.SetReadingOrder("rtl")`, so the plugin sets it:
+  - after an Arabic phrase, if its paragraph has no English letters;
+  - for the paragraph at the cursor (button);
+  - for every Arabic-only paragraph of the document (button).
+  - Checked on MIDO on 2026-12-07 in a local test page against the running editor, with a test copy of the plugin loaded from that page (the installed editor was not changed): an Arabic phrase in an empty paragraph made it right-to-left; in an English paragraph it stayed left-to-right; typed Arabic was turned right-to-left by the button.
+  - Not possible through the plugin API: changing direction automatically while the doctor types. That would need a change in `sdkjs` (a rebuild).

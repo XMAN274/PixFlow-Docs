@@ -1,0 +1,492 @@
+haemoglobin
+hemoglobin
+haematocrit
+hematocrit
+erythrocyte
+erythrocytes
+leucocyte
+leucocytes
+leukocyte
+leukocytes
+leucocytosis
+leukocytosis
+leucopenia
+leukopenia
+neutrophil
+neutrophils
+neutrophilia
+neutropenia
+lymphocyte
+lymphocytes
+lymphocytosis
+lymphopenia
+monocyte
+monocytes
+monocytosis
+eosinophil
+eosinophils
+eosinophilia
+basophil
+basophils
+basophilia
+thrombocyte
+thrombocytes
+thrombocytosis
+thrombocytopenia
+platelet
+platelets
+reticulocyte
+reticulocytes
+reticulocytosis
+anisocytosis
+poikilocytosis
+microcytic
+macrocytic
+normocytic
+hypochromic
+normochromic
+hypochromia
+polychromasia
+spherocytes
+schistocytes
+target cells
+teardrop cells
+elliptocytes
+sickle cells
+rouleaux
+myelocytes
+metamyelocytes
+promyelocytes
+myeloblasts
+blasts
+band forms
+haemolysis
+hemolysis
+haemolysed
+hemolyzed
+haemolytic
+hemolytic
+lipaemic
+lipemic
+icteric
+EDTA
+citrate
+heparinised
+heparinized
+MCV
+MCH
+MCHC
+RDW
+MPV
+ESR
+CBC
+FBC
+differential count
+Westergren
+prothrombin
+thrombin
+fibrinogen
+fibrinolysis
+INR
+APTT
+aPTT
+PTT
+D-dimer
+antithrombin
+coagulopathy
+coagulation
+anticoagulant
+anticoagulated
+thrombophilia
+von Willebrand
+factor VIII
+lupus anticoagulant
+ferritin
+transferrin
+haptoglobin
+haemosiderin
+erythropoietin
+cobalamin
+folate
+glucose
+glycated
+HbA1c
+fructosamine
+creatinine
+urea
+BUN
+eGFR
+uric acid
+bilirubin
+conjugated
+unconjugated
+albumin
+globulin
+ALT
+AST
+ALP
+GGT
+GGTP
+SGOT
+SGPT
+LDH
+amylase
+lipase
+troponin
+CK-MB
+creatine kinase
+myoglobin
+NT-proBNP
+BNP
+procalcitonin
+CRP
+hs-CRP
+lactate
+ammonia
+sodium
+potassium
+chloride
+bicarbonate
+calcium
+ionised
+ionized
+magnesium
+phosphate
+phosphorus
+osmolality
+electrolytes
+cholesterol
+triglycerides
+lipoprotein
+LDL
+HDL
+VLDL
+apolipoprotein
+TSH
+T3
+T4
+FT3
+FT4
+thyroglobulin
+thyroxine
+triiodothyronine
+cortisol
+ACTH
+prolactin
+FSH
+LH
+oestradiol
+estradiol
+progesterone
+testosterone
+DHEA-S
+beta-hCG
+hCG
+PTH
+vitamin D
+calcitriol
+insulin
+C-peptide
+HOMA-IR
+AFP
+CEA
+CA-125
+CA19-9
+CA15-3
+PSA
+free PSA
+alpha-fetoprotein
+beta-2 microglobulin
+immunoglobulin
+IgG
+IgM
+IgA
+IgE
+complement
+C3
+C4
+ANA
+anti-dsDNA
+ANCA
+p-ANCA
+c-ANCA
+rheumatoid factor
+anti-CCP
+ASO
+antistreptolysin
+HBsAg
+HBeAg
+anti-HBc
+anti-HBs
+HCV
+anti-HCV
+HIV
+HAV
+CMV
+EBV
+toxoplasma
+rubella
+TORCH
+Widal
+Brucella
+brucellosis
+VDRL
+TPHA
+seropositive
+seronegative
+seroconversion
+antibody
+antibodies
+antigen
+antigens
+titre
+titer
+titres
+agglutination
+ELISA
+immunoassay
+chemiluminescence
+immunofluorescence
+electrophoresis
+PCR
+RT-PCR
+culture
+sensitivity
+antibiogram
+susceptible
+resistant
+intermediate
+colony
+colonies
+CFU
+Gram-positive
+Gram-negative
+Gram stain
+Ziehl-Neelsen
+acid-fast
+bacilli
+cocci
+coccobacilli
+diplococci
+streptococci
+staphylococci
+Staphylococcus aureus
+Staphylococcus epidermidis
+Streptococcus pyogenes
+Streptococcus pneumoniae
+Enterococcus faecalis
+Escherichia coli
+Klebsiella pneumoniae
+Pseudomonas aeruginosa
+Proteus mirabilis
+Acinetobacter baumannii
+Enterobacter cloacae
+Serratia
+Citrobacter
+Salmonella typhi
+Shigella
+Helicobacter pylori
+Mycobacterium tuberculosis
+Candida albicans
+Aspergillus
+Clostridioides difficile
+Neisseria gonorrhoeae
+Haemophilus influenzae
+Chlamydia
+Mycoplasma
+Trichomonas vaginalis
+Giardia lamblia
+Entamoeba histolytica
+Schistosoma
+Ascaris
+ova
+cysts
+trophozoites
+MRSA
+ESBL
+VRE
+carbapenemase
+amoxicillin
+amoxicillin-clavulanate
+ampicillin
+penicillin
+oxacillin
+cefazolin
+cefuroxime
+ceftriaxone
+cefotaxime
+ceftazidime
+cefepime
+cefoxitin
+cefixime
+imipenem
+meropenem
+ertapenem
+aztreonam
+gentamicin
+amikacin
+tobramycin
+ciprofloxacin
+levofloxacin
+moxifloxacin
+ofloxacin
+norfloxacin
+azithromycin
+clarithromycin
+erythromycin
+clindamycin
+doxycycline
+tetracycline
+tigecycline
+vancomycin
+teicoplanin
+linezolid
+colistin
+polymyxin
+nitrofurantoin
+fosfomycin
+trimethoprim-sulfamethoxazole
+co-trimoxazole
+piperacillin-tazobactam
+metronidazole
+rifampicin
+isoniazid
+fluconazole
+nystatin
+urinalysis
+specific gravity
+proteinuria
+glycosuria
+ketonuria
+haematuria
+hematuria
+pyuria
+bacteriuria
+leucocyturia
+nitrite
+urobilinogen
+casts
+hyaline casts
+granular casts
+crystals
+calcium oxalate
+amorphous
+epithelial cells
+pus cells
+microalbuminuria
+albumin-creatinine ratio
+occult blood
+stool analysis
+semen analysis
+oligospermia
+asthenozoospermia
+teratozoospermia
+azoospermia
+motility
+morphology
+histopathology
+histopathological
+cytology
+cytological
+biopsy
+excisional
+incisional
+curettage
+specimen
+gross description
+microscopic description
+paraffin
+haematoxylin
+eosin
+immunohistochemistry
+immunohistochemical
+IHC
+Ki-67
+ER
+PR
+HER2
+CK7
+CK20
+p53
+p16
+CD20
+CD3
+CD34
+vimentin
+desmin
+synaptophysin
+chromogranin
+adenocarcinoma
+carcinoma
+squamous
+sarcoma
+lymphoma
+melanoma
+adenoma
+fibroadenoma
+leiomyoma
+lipoma
+hyperplasia
+dysplasia
+metaplasia
+neoplasia
+anaplasia
+atypia
+carcinoma in situ
+invasive
+infiltrating
+ductal
+lobular
+papillary
+follicular
+mucinous
+signet ring
+well-differentiated
+moderately differentiated
+poorly differentiated
+undifferentiated
+Gleason
+Nottingham
+Bethesda
+pleomorphism
+mitoses
+mitotic
+necrosis
+fibrosis
+granuloma
+granulomatous
+caseating
+inflammation
+inflammatory
+lymphovascular
+perineural
+margins
+resection
+lymph node
+metastatic
+metastasis
+pT2
+pN1
+TNM
+keratinizing
+koilocytes
+koilocytosis
+endocervical
+ectocervical
+transformation zone
+LSIL
+HSIL
+ASC-US
+Pap smear
+fine needle aspiration
+FNA
+aspirate
+cellularity
+hypocellular
+hypercellular
+cell block
+smear
+smears
+frozen section
+decalcified
+formalin

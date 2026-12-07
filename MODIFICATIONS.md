@@ -71,3 +71,26 @@ No upstream file changes. `tools/configure-pixflow.ps1` now, from an administrat
 ## 2026-12-07: standalone PixFlow Docs setup (AlfaTrade for General Supplies)
 
 No upstream file changes. Added `installer/PixFlow-Docs.iss` and `installer/build-installer.ps1` (an Inno Setup setup, "PixFlow Docs Medical <version>", that carries the official ONLYOFFICE Docs setup and installs the editor with the overlay and settings), and `tools/install-pixflow-docs.ps1` / `tools/uninstall-pixflow-docs.ps1`, which it runs. An editor already installed is reused, not installed again. `tools/configure-pixflow.ps1` has a new `-HideUpstreamEntry` switch: used by that setup for an editor it installed, it hides the upstream Apps-and-features entry (`SystemComponent = 1`) instead of renaming it.
+
+## 2026-12-07: laboratory and pathology content, Arabic paragraph direction, version pf4 (AlfaTrade for General Supplies)
+
+| File | Change |
+|---|---|
+| `dictionaries/en_US/en_US.dic` | Also holds the PixFlow laboratory and pathology list (`dictionaries/pixflow-lab-en.txt`, 92 entries): British spellings and plurals (haematocrit, leucocytes, haemolysis, thalassaemia), tests and abbreviations (HbA1c, eGFR, procalcitonin, hs-CRP, FT4, CA-125), organisms and resistance (Clostridioides, ESBL, carbapenemase), immunohistochemistry and staging codes (Ki-67, HER2, CK7, CD34, TTF-1, pT2, pN1), cytology (LSIL, HSIL, ASC-US, NILM). Only words the dictionary did not already accept. |
+| `dictionaries/ar/ar.dic` | 27 more words appended (`dictionaries/pixflow-lab-ar.txt`): هيموجلوبين، كرياتينين، بيليروبين، كوليسترول، كالسيوم، بروثرومبين، مستضد، ملليجرام، ديسيلتر، هستوباثولوجي، نسيجي، سرطانة، تنسج، نقائل and others, each with the flag alias of an upstream word of the same kind. |
+| `dictionaries/*/README_pixflow_medical.txt` | Name the new lists. |
+| `sdkjs-plugins/{E00A6BFC-A18F-45A5-96D1-335BFB2FE0AC}/` | PixFlow Medical 1.1.0: the exam list is grouped (radiology, laboratory, pathology); new ready phrases for CBC, chemistry, coagulation, urinalysis, culture, histopathology and cytology, in English and Arabic; Arabic paragraph direction (below). |
+| `web-apps/apps/common/main/lib/view/About.js` | Version `10.0.0.169-pf4`; the medical edition line names the laboratory and pathology content and the paragraph direction. The notices are unchanged. |
+
+Arabic paragraph direction uses the plugin API only (`ApiParagraph.SetReadingOrder("rtl")` through `callCommand`): an Arabic phrase written into a paragraph with no English letters makes that paragraph right-to-left; one button does it for the paragraph at the cursor, another for every Arabic-only paragraph of the document. Text, formatting and alignment are not touched. Typing alone does not change the direction (that would need a change in `sdkjs`).
+
+Measured with `tools/test-dictionaries.py`, which now has laboratory and pathology sets:
+
+| Set | Upstream | pf3 | pf4 |
+|---|---|---|---|
+| English laboratory and pathology terms (492) | 161 | 433 | 492 |
+| English laboratory and pathology misspellings flagged with the right suggestion (33) | 9 | 32 | 33 |
+| Arabic laboratory and pathology terms (205) | 168 | 172 | 205 |
+| Arabic laboratory and pathology misspellings flagged with the right suggestion (9) | 7 | 7 | 9 |
+
+The radiology sets are unchanged: English 432 of 432 and 20 of 20, Arabic 149 of 149 and 5 of 5.

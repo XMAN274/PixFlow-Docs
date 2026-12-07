@@ -5,13 +5,13 @@
 	},
 	"offered": "AlfaTrade for General Supplies",
 	"guid": "asc.{E00A6BFC-A18F-45A5-96D1-335BFB2FE0AC}",
-	"version": "1.0.0",
+	"version": "1.1.0",
 
 	"variations": [
 		{
-			"description": "Ready report phrases and the preferred medical wording for radiology reports (PixFlow Docs).",
+			"description": "Ready report phrases (radiology, laboratory, pathology), the preferred medical wording and Arabic paragraph direction (PixFlow Docs).",
 			"descriptionLocale": {
-				"ar": "عبارات تقرير جاهزة وتصحيح الصياغة الطبية لتقارير الأشعة (PixFlow Docs)."
+				"ar": "عبارات تقرير جاهزة (أشعة، تحاليل، باثولوجي) وتصحيح الصياغة الطبية واتجاه الفقرة العربية (PixFlow Docs)."
 			},
 			"url": "index.html",
 			"icons": [ "resources/light/icon.png", "resources/light/icon@2x.png" ],

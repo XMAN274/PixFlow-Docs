@@ -2,7 +2,7 @@ PixFlow Docs Arabic medical spelling dictionary
 ================================================
 
 This ar.dic replaces the Arabic word list of ONLYOFFICE Docs v10.0.0 in PixFlow Docs.
-It is built by tools/build-dictionaries.py from two lists:
+It is built by tools/build-dictionaries.py from three lists:
 
 1. The upstream Arabic Hunspell word list (Ayaspell, Mohamed Kebdani and Taha Zerrouki; packaged by Ahmad Farghal),
    unchanged and in its original order. License: GPL 2.0 or later / LGPL 2.1 or later / MPL 1.1 (see COPYING.txt,

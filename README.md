@@ -18,12 +18,12 @@ PixFlow Docs is the document editor used by PixFlow PACS and PixFlow RIS to writ
 | `tools/apply-overlay.ps1` | Applies the overlay to an installed ONLYOFFICE Docs v10.0.0 (Windows), keeping a backup of every replaced file. |
 | `tools/configure-pixflow.ps1` | The deployment settings PixFlow needs: documents fetched from the centre's own network, the editor bound to this machine only (docservice on 127.0.0.1:8000, the proxy on 127.0.0.1 and [::1]), and the PixFlow Docs name and icon in the Start Menu and Apps and features. |
 | `tools/pixflow-docs.ico` | The PixFlow Docs icon (16, 32, 48 and 256 px), made from the PixFlow mark in `assets/`. |
-| `dictionaries/` | The sources of the medical spelling dictionaries: the upstream en_US and Arabic lists, hunspell-en-med-glut (GNU GPL v3), and the PixFlow radiology lists in English and Arabic. |
+| `dictionaries/` | The sources of the medical spelling dictionaries: the upstream en_US and Arabic lists, hunspell-en-med-glut (GNU GPL v3), and the PixFlow radiology and laboratory/pathology lists in English and Arabic (our own compilation). |
 | `tools/build-dictionaries.py` | Builds `overlay/dictionaries/en_US/` and `overlay/dictionaries/ar/` from `dictionaries/`. `--check` fails when the overlay is out of date. |
 | `tools/add-centre-words.ps1` | Adds the centre's own words (names, places, local terms) from `<server>\dictionaries\pixflow-centre-words.txt` to the dictionaries; run as administrator with `-RestartServices`. |
 | `installer/` | The standalone PixFlow Docs setup: `PixFlow-Docs.iss` (Inno Setup) and `build-installer.ps1`. See "Standalone setup" below. |
 | `tools/install-pixflow-docs.ps1`, `tools/uninstall-pixflow-docs.ps1` | What that setup runs on the machine: install (editor, overlay, settings, services, firewall, health check) and uninstall. |
-| `tools/test-dictionaries.py` | Checks the dictionary with a Hunspell engine: radiology terms accepted, common misspellings caught with the right suggestion (`pip install spylls`). |
+| `tools/test-dictionaries.py` | Checks the dictionaries with a Hunspell engine: radiology, laboratory and pathology terms accepted, common misspellings caught with the right suggestion, in English and Arabic (`pip install spylls`). |
 
 The rest of the program is the unmodified upstream source: <https://github.com/ONLYOFFICE/DocumentServer> (tag `v10.0.0`) and its sub-repositories (`web-apps`, `sdkjs`, `server`, `core`).
 

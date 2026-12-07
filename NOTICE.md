@@ -20,9 +20,12 @@ The English spelling dictionary (`overlay/dictionaries/en_US/en_US.dic`) combine
 
 - the upstream en_US Hunspell list from SCOWL (license in `dictionaries/sources/en_US/license.txt`);
 - **hunspell-en-med-glut** (<https://github.com/Glutanimate/hunspell-en-med-glut>), compiled from OpenMedSpel by R. Robinson of e-MedTools and MTH-Med-Spel-Chek by Rajasekharan N. of MT-Herald, Copyright (C) 2007-2017 its authors, licensed under the **GNU GPL v3** (`dictionaries/sources/en_med_glut/LICENSE-GPL-3.0.txt`). The combined word list is therefore distributed under the GNU GPL v3;
-- the PixFlow radiology list (`dictionaries/pixflow-radiology-en.txt`).
+- the PixFlow radiology list (`dictionaries/pixflow-radiology-en.txt`);
+- the PixFlow laboratory and pathology list (`dictionaries/pixflow-lab-en.txt`).
 
-The Arabic spelling dictionary (`overlay/dictionaries/ar/ar.dic`) is the Ayaspell list (Mohamed Kebdani and Taha Zerrouki, packaged by Ahmad Farghal; GPL 2.0+ / LGPL 2.1+ / MPL 1.1, see `dictionaries/sources/ar/`) with the PixFlow Arabic radiology list (`dictionaries/pixflow-radiology-ar.txt`) appended, under the same licenses.
+The Arabic spelling dictionary (`overlay/dictionaries/ar/ar.dic`) is the Ayaspell list (Mohamed Kebdani and Taha Zerrouki, packaged by Ahmad Farghal; GPL 2.0+ / LGPL 2.1+ / MPL 1.1, see `dictionaries/sources/ar/`) with the PixFlow Arabic radiology list (`dictionaries/pixflow-radiology-ar.txt`) and the PixFlow Arabic laboratory and pathology list (`dictionaries/pixflow-lab-ar.txt`) appended, under the same licenses.
+
+The PixFlow lists (radiology, laboratory and pathology, English and Arabic) were compiled by AlfaTrade for General Supplies from common report usage. They copy no third-party word list.
 
 ## Source code offer (AGPL section 13)
 
