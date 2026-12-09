@@ -5,7 +5,7 @@
 #   uninstaller (unins000.exe) silently. An editor that was already there (for example installed by the PACS or RIS
 #   setup) is kept, and its Apps-and-features entry is shown again.
 # The PACS / RIS / LIS document editors stop working once the editor is removed.
-param([string]$StateFile = '')
+param([string]$StateFile = '', [string]$UninstallKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\ONLYOFFICE DocumentServer_is1')
 $ErrorActionPreference = 'Continue'
 if (-not $StateFile) { $StateFile = Join-Path (Split-Path -Parent $PSScriptRoot) 'install-state.json' }
 
@@ -16,7 +16,7 @@ $state = $null
 if (Test-Path -LiteralPath $StateFile) { $state = Get-Content -LiteralPath $StateFile -Raw | ConvertFrom-Json }
 if (-not $state) { Write-Host 'no install-state.json: the editor is left as it is'; exit 0 }
 
-$key = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\ONLYOFFICE DocumentServer_is1'
+$key = $UninstallKey  # -UninstallKey points elsewhere for tests
 if ($state.installedEditor) {
     $unins = Join-Path $state.serverDir 'unins000.exe'
     if (Test-Path -LiteralPath $unins) {
@@ -32,5 +32,14 @@ else {
         Write-Host 'editor kept (it was installed before PixFlow Docs); its Apps-and-features entry is shown again'
     }
     else { Write-Host 'editor kept (it was installed before PixFlow Docs)' }
+    # The setup named the kept entry "PixFlow Docs Medical editor engine <version>"; with the setup gone it is the only one.
+    if (Test-Path -LiteralPath $key) {
+        $u = Get-ItemProperty -LiteralPath $key
+        if ([string]$u.DisplayName -like 'PixFlow Docs Medical editor engine*') {
+            $name = "PixFlow Docs Medical $($u.DisplayVersion)".Trim()
+            Set-ItemProperty -LiteralPath $key -Name DisplayName -Value $name
+            Write-Host "its Apps-and-features entry is named $name again"
+        }
+    }
 }
 exit 0

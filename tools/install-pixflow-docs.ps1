@@ -152,8 +152,10 @@ try {
     & (Join-Path $tools 'apply-overlay.ps1') -ServerDir $dir *>&1 | ForEach-Object { Log "  $_" }
     Log 'applying the PixFlow deployment settings'
     $cfgArgs = @{ ServerDir = $dir; SecretReaders = $SecretReaders }
-    # Only an editor this setup installed has its upstream entry hidden; one installed by a product setup keeps its own.
+    # Only an editor this setup installed has its upstream entry hidden. One that was already here keeps its own entry
+    # (the only way to remove it), named "PixFlow Docs Medical editor engine <version>" so it differs from ours.
     if ($HideUpstreamEntry -and $installedByUs) { $cfgArgs.HideUpstreamEntry = $true }
+    elseif ($HideUpstreamEntry) { $cfgArgs.EngineEntryName = $true }
     & (Join-Path $tools 'configure-pixflow.ps1') @cfgArgs *>&1 | ForEach-Object { Log "  $_" }
 
     # 4. Services: no demo; the three editor services start with Windows, restarted in order.

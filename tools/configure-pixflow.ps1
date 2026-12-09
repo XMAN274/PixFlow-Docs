@@ -11,7 +11,9 @@
 #    <version>" with the PixFlow icon (copied to <ServerDir>\pixflow-docs.ico). The uninstaller itself is unchanged.
 #    -StartMenuDir and -UninstallKey point this step elsewhere for tests. With -HideUpstreamEntry (used by the
 #    standalone PixFlow Docs setup, which has its own Apps-and-features entry) the upstream entry is hidden instead
-#    (SystemComponent = 1), so Windows shows one entry, not two.
+#    (SystemComponent = 1), so Windows shows one entry, not two. With -EngineEntryName (used by that setup when it
+#    adopts an editor that was already installed, whose own entry is the only way to remove the editor) the entry is
+#    kept but named "PixFlow Docs Medical editor engine <version>", so it differs from the setup's own entry.
 # 4. Protects the JWT secret (needs an administrator PowerShell; skipped with a warning otherwise): <ServerDir>\config
 #    gets Administrators and SYSTEM full control, read only for the account the Ds* services run as and for the PixFlow
 #    programs that read the secret (the PixFlowPacsApi, PixFlowRisApi and PixFlowRisWeb services when installed; add
@@ -24,6 +26,7 @@ param(
     [string]$UninstallKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\ONLYOFFICE DocumentServer_is1',
     [string[]]$SecretReaders = @(),
     [switch]$HideUpstreamEntry,
+    [switch]$EngineEntryName,
     [switch]$SkipAdminCheck
 )
 $ErrorActionPreference = 'Stop'
@@ -147,7 +150,7 @@ else {
             $ico = Join-Path ([IO.Path]::GetFullPath($ServerDir)) 'pixflow-docs.ico'
             if (-not (Test-Path -LiteralPath $ico) -or (Get-FileHash -LiteralPath $ico).Hash -ne (Get-FileHash -LiteralPath $icoSrc).Hash) { Copy-Item -LiteralPath $icoSrc $ico -Force; Write-Host "Icon: copied to $ico" }
             $want = [ordered]@{
-                DisplayName = "PixFlow Docs Medical $($u.DisplayVersion)".Trim()
+                DisplayName = "$(if ($EngineEntryName) { 'PixFlow Docs Medical editor engine' } else { 'PixFlow Docs Medical' }) $($u.DisplayVersion)".Trim()
                 DisplayIcon = $ico
                 Publisher   = 'PixFlow (based on ONLYOFFICE Docs by Ascensio System SIA)'
             }
