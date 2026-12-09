@@ -68,7 +68,8 @@ Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#UpstreamSetup}"; DestDir: "{tmp}"; DestName: "onlyoffice-documentserver-setup.exe"; Flags: nocompression deleteafterinstall; Check: NeedEditorSetup
 
 [UninstallRun]
-Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\uninstall-pixflow-docs.ps1"""; Flags: runhidden waituntilterminated; RunOnceId: "PixFlowDocsUninstall"
+; {sysnative}: always the 64-bit PowerShell, which sees the 64-bit registry (Apps and features) and Program Files.
+Filename: "{sysnative}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\uninstall-pixflow-docs.ps1"""; Flags: runhidden waituntilterminated; RunOnceId: "PixFlowDocsUninstall"
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"
@@ -114,7 +115,9 @@ begin
   Readers := ExpandConstant('{param:SECRETREADERS|}');
   if Readers <> '' then Params := Params + ' -SecretReaders "' + Readers + '"';
   Log('Running install-pixflow-docs.ps1: ' + Params);
-  if not Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'), Params, '', SW_HIDE, ewWaitUntilTerminated, ScriptCode) then
+  // {sysnative}, not {sys}: Exec runs with file system redirection on, so {sys} gave the 32-bit PowerShell, which
+  // does not see the 64-bit uninstall key and so left the upstream Apps-and-features entry untouched (MIDO, 2026-12-09).
+  if not Exec(ExpandConstant('{sysnative}\WindowsPowerShell\v1.0\powershell.exe'), Params, '', SW_HIDE, ewWaitUntilTerminated, ScriptCode) then
     ScriptCode := 3;
   WizardForm.ProgressGauge.Style := npbstNormal;
   case ScriptCode of
