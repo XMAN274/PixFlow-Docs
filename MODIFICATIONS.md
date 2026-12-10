@@ -10,7 +10,7 @@ All paths are relative to the installed server folder.
 | `web-apps/apps/common/main/resources/img/header/dark-logo_s.svg` | Replaced: the PixFlow Docs logo, dark text. |
 | `web-apps/apps/common/main/resources/img/header/pixflow-docs-mark.png` | Added: the PixFlow mark for the About panel. |
 | `web-apps/apps/common/main/lib/view/About.js` | The About panel shows PixFlow Docs, says it is a modified version of ONLYOFFICE Docs by Ascensio System SIA, gives the modification date and the trademark notice, and links to the license and to this source. Version shown as `10.0.0.169-pf1`. |
-| `web-apps/apps/common/main/lib/view/Header.js` | The header logo opens this repository instead of www.onlyoffice.com. |
+| `web-apps/apps/common/main/lib/view/Header.js` | The header logo opens this repository instead of www.onlyoffice.com (since 2026-12-11 it opens nothing, see below). |
 | `web-apps/apps/documenteditor/main/app/controller/Main.js` | The window title and licence messages say "PixFlow Docs" instead of "ONLYOFFICE". |
 | `web-apps/apps/documenteditor/main/index.html` | Page title "PixFlow Docs". |
 
@@ -94,3 +94,10 @@ Measured with `tools/test-dictionaries.py`, which now has laboratory and patholo
 | Arabic laboratory and pathology misspellings flagged with the right suggestion (9) | 7 | 7 | 9 |
 
 The radiology sets are unchanged: English 432 of 432 and 20 of 20, Arabic 149 of 149 and 5 of 5.
+
+## 2026-12-11: the header logo is a plain image, version pf5 (AlfaTrade for General Supplies)
+
+| File | Change |
+|---|---|
+| `web-apps/apps/common/main/lib/view/Header.js` | The header logo opens no page: its click handler is removed (it opened this repository since 2026-11-28), it never gets the `link` class, and it shows the normal cursor. A host's `customization.logo.url` has no effect any more; `customization.logo.image` and `visible` still work. |
+| `web-apps/apps/common/main/lib/view/About.js` | Version `10.0.0.169-pf5`. The notices and the links to the source and the licence in File > About are unchanged. |

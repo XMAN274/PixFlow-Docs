@@ -34,6 +34,8 @@
  * MODIFIED by AlfaTrade for General Supplies for PixFlow Docs, 2026-11-28:
  *   the header logo opens the PixFlow Docs source instead of www.onlyoffice.com.
  *   PixFlow Docs is a modified version of ONLYOFFICE Docs by Ascensio System SIA.
+ * MODIFIED again 2026-12-11 (pf5): the header logo is a plain image. It opens no page, whatever the host sets in
+ *   customization.logo.url, and shows the normal cursor. The source and licence stay linked in File > About.
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 /**
@@ -164,7 +166,7 @@ define([
                         '</section>';
 
         var templateLeftBox = '<section class="logo">' +
-                                '<div id="header-logo"><i></i></div>' +
+                                '<div id="header-logo"><i style="cursor: default;"></i></div>' +
                             '</section>';
 
         var templateTitleBox = '<section id="box-document-title">' +
@@ -487,15 +489,7 @@ define([
                 });
             }
 
-            if ( me.logo )
-                me.logo.children(0).on('click', function (e) {
-                    var _url = !!me.branding && !!me.branding.logo && (me.branding.logo.url!==undefined) ?
-                        me.branding.logo.url : 'https://github.com/XMAN274/PixFlow-Docs';
-                    if (_url) {
-                        var newDocumentPage = window.open(_url);
-                        newDocumentPage && newDocumentPage.focus();
-                    }
-                });
+            // PixFlow Docs (pf5): the header logo is a plain image with no click handler; customization.logo.url is ignored.
 
             if ( $panelUsers ) {
                 onResetUsers.call(this, storeUsers);
@@ -980,7 +974,7 @@ define([
                             _logoImage = logo.image;
                             this.logo.html('<img src="' + _logoImage + '" style="max-width:300px; max-height:20px; margin: 0;"/>');
                             this.logo.css({'background-image': 'none', width: 'auto'});
-                            (this.branding.logo.url || this.branding.logo.url===undefined) && this.logo.addClass('link');
+                            this.logo.removeClass('link'); // PixFlow Docs (pf5): never a link
                         }
                     }
 
@@ -1283,7 +1277,7 @@ define([
                         _logoImage = logo.image;
                         element.html('<img src="' + _logoImage + '" style="max-width:300px; max-height:20px; margin: 0;"/>');
                         element.css({'background-image': 'none', width: 'auto'});
-                        (value.logo.url || value.logo.url===undefined) && element.addClass('link');
+                        element.removeClass('link'); // PixFlow Docs (pf5): never a link
                     }
                 }
             },

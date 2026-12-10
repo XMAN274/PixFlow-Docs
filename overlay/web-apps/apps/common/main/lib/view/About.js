@@ -39,6 +39,8 @@
  * MODIFIED again 2026-12-07: the PixFlow mark shown at 96 px (was 64 px), version 10.0.0.169-pf3. All notices unchanged.
  * MODIFIED again 2026-12-07: version 10.0.0.169-pf4; the medical edition line names the laboratory and pathology
  *   words and phrases and the Arabic paragraph direction. All notices unchanged.
+ * MODIFIED again 2026-12-11: version 10.0.0.169-pf5 (the header logo is a plain image). All notices and the
+ *   source and licence links unchanged.
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 /**
@@ -63,7 +65,7 @@ define([
         initialize: function(options) {
             Common.UI.BaseView.prototype.initialize.call(this,arguments);
 
-            this.txtVersionNum = '10.0.0.169-pf4';
+            this.txtVersionNum = '10.0.0.169-pf5';
 
             !(/\s$/.test(this.txtAddress)) && (this.txtAddress += " ");
             !(/\s$/.test(this.txtMail)) && (this.txtMail += " ");
