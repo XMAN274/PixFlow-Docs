@@ -35,6 +35,12 @@ param(
     [switch]$DetectOnly
 )
 $ErrorActionPreference = 'Stop'
+# Windows PowerShell started by a program that was itself started from PowerShell 7 (for example the setup run from a
+# PowerShell 7 window) inherits PowerShell 7's module path, loads its Microsoft.PowerShell.Security and fails
+# ("module could not be loaded", MIDO 2026-12-10). Use Windows PowerShell's own module path.
+if ($PSVersionTable.PSEdition -ne 'Core') {
+    $env:PSModulePath = (@("$PSHOME\Modules") + ("$([Environment]::GetEnvironmentVariable('PSModulePath', 'Machine'))" -split ';') | Where-Object { $_ } | Select-Object -Unique) -join ';'
+}
 $pf64 = if ($env:ProgramW6432) { $env:ProgramW6432 } else { $env:ProgramFiles }
 if (-not $OverlayDir) { $OverlayDir = Split-Path -Parent $PSScriptRoot }
 if (-not $ServerDir) { $ServerDir = Join-Path $pf64 'PixFlow Docs\server' }

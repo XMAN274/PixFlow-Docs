@@ -7,6 +7,12 @@
 # The PACS / RIS / LIS document editors stop working once the editor is removed.
 param([string]$StateFile = '', [string]$UninstallKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\ONLYOFFICE DocumentServer_is1')
 $ErrorActionPreference = 'Continue'
+# Windows PowerShell started by a program that was itself started from PowerShell 7 (for example the setup run from a
+# PowerShell 7 window) inherits PowerShell 7's module path, loads its Microsoft.PowerShell.Security and fails
+# ("module could not be loaded", MIDO 2026-12-10). Use Windows PowerShell's own module path.
+if ($PSVersionTable.PSEdition -ne 'Core') {
+    $env:PSModulePath = (@("$PSHOME\Modules") + ("$([Environment]::GetEnvironmentVariable('PSModulePath', 'Machine'))" -split ';') | Where-Object { $_ } | Select-Object -Unique) -join ';'
+}
 if (-not $StateFile) { $StateFile = Join-Path (Split-Path -Parent $PSScriptRoot) 'install-state.json' }
 
 $rule = Get-NetFirewallRule -DisplayName 'PixFlow Docs (local only)' -ErrorAction SilentlyContinue
