@@ -6,7 +6,8 @@
 ; What it does: installs the overlay and tools to {commonpf64}\PixFlow Docs\overlay, puts the official editor setup in
 ; {tmp} only when no editor is installed yet, and runs tools\install-pixflow-docs.ps1 hidden (editor setup, overlay,
 ; settings, services, firewall, health check). The result is shown on the last page.
-; Command-line options: /SERVERDIR="<editor folder>" /PORT=<port> /SECRETREADERS="DOMAIN\a,DOMAIN\b" plus Inno's own
+; Command-line options: /SERVERDIR="<editor folder>" /PORT=<port> /SECRETREADERS="DOMAIN\a,DOMAIN\b"
+; /RESTORECONFIG="<saved local.json>" (put back after a fresh editor install, so the JWT secret stays) plus Inno's own
 ; (/SILENT, /VERYSILENT, /LOG=...). The setup's exit code is the script's when the script fails (see its header).
 
 #ifndef AppVersion
@@ -84,11 +85,40 @@ begin
   Result := ExpandConstant('{param:SERVERDIR|{commonpf64}\PixFlow Docs\server}');
 end;
 
-function EditorPresent: Boolean;
+// The program the DsDocServiceSvc service runs, or '' when there is no such service.
+function EditorServiceExe: String;
+var
+  ImagePath: String;
+  P: Integer;
 begin
-  Result := RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\DsDocServiceSvc')
-    or FileExists(AddBackslash(ServerDir) + 'config\local.json')
-    or FileExists(ExpandConstant('{commonpf64}\ONLYOFFICE\DocumentServer\config\local.json'));
+  Result := '';
+  if not RegQueryStringValue(HKLM, 'SYSTEM\CurrentControlSet\Services\DsDocServiceSvc', 'ImagePath', ImagePath) then Exit;
+  ImagePath := Trim(ImagePath);
+  if Copy(ImagePath, 1, 1) = '"' then
+  begin
+    Delete(ImagePath, 1, 1);
+    P := Pos('"', ImagePath);
+    if P > 0 then ImagePath := Copy(ImagePath, 1, P - 1);
+  end
+  else
+  begin
+    P := Pos(' ', ImagePath);
+    if P > 0 then ImagePath := Copy(ImagePath, 1, P - 1);
+  end;
+  Result := ImagePath;
+end;
+
+// An editor is present when its service runs a program that exists, or its programs are in the target folder. A
+// config\local.json left by an uninstall does not count (MIDO, 2026-12-10). When in doubt the editor's setup is
+// unpacked: install-pixflow-docs.ps1 decides, and refuses when another copy of the editor is on the computer.
+function EditorPresent: Boolean;
+var
+  Exe: String;
+begin
+  Exe := EditorServiceExe;
+  Result := ((Exe <> '') and FileExists(Exe))
+    or (FileExists(AddBackslash(ServerDir) + 'server\DocService\docservice.exe')
+        and FileExists(AddBackslash(ServerDir) + 'server\FileConverter\converter.exe'));
 end;
 
 function NeedEditorSetup: Boolean;
@@ -114,6 +144,8 @@ begin
   if FileExists(SetupExe) then Params := Params + ' -SetupExe "' + SetupExe + '"';
   Readers := ExpandConstant('{param:SECRETREADERS|}');
   if Readers <> '' then Params := Params + ' -SecretReaders "' + Readers + '"';
+  if ExpandConstant('{param:RESTORECONFIG|}') <> '' then
+    Params := Params + ' -RestoreConfig "' + ExpandConstant('{param:RESTORECONFIG|}') + '"';
   Log('Running install-pixflow-docs.ps1: ' + Params);
   // {sysnative}, not {sys}: Exec runs with file system redirection on, so {sys} gave the 32-bit PowerShell, which
   // does not see the 64-bit uninstall key and so left the upstream Apps-and-features entry untouched (MIDO, 2026-12-09).
